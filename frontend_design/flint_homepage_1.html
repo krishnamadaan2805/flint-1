@@ -1,0 +1,329 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--void:#07070f;--s1:#0c0b18;--s2:#111026;--card:#131226;--card2:#181730;--card3:#1e1d38;
+--border:rgba(255,255,255,0.06);--bmd:rgba(255,255,255,0.10);--bhi:rgba(255,255,255,0.17);
+--t1:#f0eeff;--t2:#9896b8;--t3:#4a4870;
+--spark:#e030c0;--spd:rgba(224,48,192,0.10);--spg:rgba(224,48,192,0.20);
+--vio:#8b5cf6;--vid:rgba(139,92,246,0.10);--vig:rgba(139,92,246,0.20);
+--rose:#ff6b9d;--rod:rgba(255,107,157,0.10);
+--sky:#38bdf8;--skd:rgba(56,189,248,0.09);
+--f1:'Plus Jakarta Sans',sans-serif;--f2:'DM Sans',sans-serif;--f3:'DM Mono',monospace;
+}
+body{background:var(--void);color:var(--t1);font-family:var(--f2);overflow-x:hidden;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--f3);font-size:9px;padding:3px 9px;border-radius:100px;letter-spacing:.07em;}
+.pill-spark{background:var(--spd);border:1px solid rgba(224,48,192,0.22);color:var(--spark);}
+.pill-vio{background:var(--vid);border:1px solid rgba(139,92,246,0.22);color:var(--vio);}
+.pill-rose{background:var(--rod);border:1px solid rgba(255,107,157,0.22);color:var(--rose);}
+.pill-sky{background:var(--skd);border:1px solid rgba(56,189,248,0.22);color:var(--sky);}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);}
+.eyebrow{font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:16px;height:1px;background:var(--spark);flex-shrink:0;}
+.btn-primary{background:var(--spark);color:#fff;font-family:var(--f1);font-weight:700;font-size:13px;padding:11px 26px;border-radius:100px;border:none;cursor:pointer;letter-spacing:-.01em;}
+.btn-ghost{background:transparent;color:var(--t1);font-family:var(--f1);font-weight:600;font-size:13px;padding:11px 26px;border-radius:100px;border:1px solid var(--bmd);cursor:pointer;}
+.btn-grad{background:linear-gradient(135deg,var(--spark),var(--vio));color:#fff;font-family:var(--f1);font-weight:700;font-size:14px;padding:13px 32px;border-radius:100px;border:none;cursor:pointer;}
+@media(max-width:700px){
+  .desktop-only{display:none!important;}
+  .hero-grid{grid-template-columns:1fr!important;}
+  .feat-grid{grid-template-columns:1fr 1fr!important;}
+  .steps-grid{grid-template-columns:1fr!important;}
+  .phones-row{flex-direction:column!important;align-items:center!important;}
+}
+</style>
+
+<div style="position:relative;min-height:100vh;">
+
+<!-- NAVBAR -->
+<nav style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--border);background:rgba(7,7,15,0.85);">
+  <div style="font-family:var(--f1);font-weight:800;font-size:20px;letter-spacing:-.04em;color:var(--t1);">
+    FL<span style="color:var(--spark);">INT</span>
+    <span style="font-family:var(--f3);font-size:9px;font-weight:400;color:var(--t3);margin-left:8px;letter-spacing:.08em;">BETA</span>
+  </div>
+  <div class="desktop-only" style="display:flex;align-items:center;gap:28px;">
+    <span style="font-family:var(--f2);font-size:13px;color:var(--t2);cursor:pointer;">How it works</span>
+    <span style="font-family:var(--f2);font-size:13px;color:var(--t2);cursor:pointer;">Safety</span>
+    <span style="font-family:var(--f2);font-size:13px;color:var(--t2);cursor:pointer;">Campus Map</span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <button class="btn-ghost" style="font-size:12px;padding:8px 18px;">Log in</button>
+    <button class="btn-primary" style="font-size:12px;padding:8px 18px;">Join Free</button>
+  </div>
+</nav>
+
+<!-- ORBs -->
+<div class="orb" style="width:500px;height:500px;top:-120px;right:-80px;background:radial-gradient(circle,rgba(224,48,192,0.07) 0%,transparent 70%);filter:blur(100px);"></div>
+<div class="orb" style="width:400px;height:400px;top:200px;left:-100px;background:radial-gradient(circle,rgba(139,92,246,0.06) 0%,transparent 70%);filter:blur(100px);"></div>
+
+<!-- HERO -->
+<section style="position:relative;padding:90px 32px 60px;max-width:1200px;margin:0 auto;">
+  <div class="hero-grid" style="display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;">
+    <div>
+      <div class="eyebrow" style="margin-bottom:18px;">College-first dating</div>
+      <h1 style="font-family:var(--f1);font-weight:800;font-size:clamp(36px,5.5vw,62px);letter-spacing:-.04em;line-height:.97;color:var(--t1);margin-bottom:20px;">
+        Find your<br><span style="background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">campus crush.</span>
+      </h1>
+      <p style="font-family:var(--f2);font-size:15px;font-weight:300;color:var(--t2);line-height:1.8;max-width:420px;margin-bottom:30px;">No strangers. No random swipes. Only verified students from your college — people who share your campus, your classes, and your culture.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;">
+        <button class="btn-grad">Claim your campus spot →</button>
+        <button class="btn-ghost">See how it works</button>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:var(--f1);font-weight:800;font-size:22px;color:var(--t1);">4,200+</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;">STUDENTS JOINED</div>
+        </div>
+        <div style="width:1px;background:var(--border);"></div>
+        <div>
+          <div style="font-family:var(--f1);font-weight:800;font-size:22px;color:var(--t1);">83%</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;">MATCH RATE</div>
+        </div>
+        <div style="width:1px;background:var(--border);"></div>
+        <div>
+          <div style="font-family:var(--f1);font-weight:800;font-size:22px;color:var(--t1);">12</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;">CAMPUSES LIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO PHONE MOCKUP -->
+    <div class="desktop-only" style="position:relative;">
+      <div style="width:220px;margin:0 auto;position:relative;">
+        <!-- Phone frame -->
+        <div style="background:var(--card2);border:1px solid var(--bmd);border-radius:36px;padding:10px;position:relative;z-index:2;">
+          <!-- Notch -->
+          <div style="width:60px;height:6px;background:var(--card3);border-radius:10px;margin:0 auto 10px;"></div>
+          <!-- Profile card inside phone -->
+          <div style="border-radius:24px;overflow:hidden;position:relative;">
+            <canvas id="heroPhone" style="width:200px;height:280px;display:block;"></canvas>
+            <!-- Overlay info -->
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top,rgba(7,7,15,0.95) 0%,transparent 100%);">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                <div>
+                  <div style="font-family:var(--f1);font-weight:700;font-size:17px;color:#fff;">Priya, 20</div>
+                  <div style="font-family:var(--f3);font-size:9px;color:rgba(255,255,255,0.5);margin-top:2px;">ECE · 2nd yr · VIT</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:var(--f1);font-weight:800;font-size:20px;background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">94%</div>
+                  <div style="font-family:var(--f3);font-size:8px;color:rgba(255,255,255,0.4);">MATCH</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;">
+                <span class="pill pill-spark">SAME BATCH</span>
+                <span class="pill pill-vio">3 MUTUALS</span>
+              </div>
+              <div style="display:flex;gap:7px;margin-top:10px;">
+                <button style="flex:1;background:rgba(255,255,255,0.08);color:#fff;font-family:var(--f2);font-size:12px;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);cursor:pointer;">✕</button>
+                <button style="flex:2;background:var(--spark);color:#fff;font-family:var(--f1);font-weight:700;font-size:12px;padding:9px;border-radius:10px;border:none;cursor:pointer;">♥ Like</button>
+              </div>
+            </div>
+          </div>
+          <!-- Home indicator -->
+          <div style="width:50px;height:4px;background:var(--card3);border-radius:10px;margin:10px auto 0;"></div>
+        </div>
+        <!-- Floating notif cards -->
+        <div class="card" style="position:absolute;top:-18px;right:-50px;padding:10px 12px;border-radius:12px;width:150px;z-index:3;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">♥</div>
+            <div>
+              <div style="font-family:var(--f1);font-weight:600;font-size:10px;color:var(--t1);">It's a match!</div>
+              <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">Aarav liked you back</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="position:absolute;bottom:40px;left:-55px;padding:10px 12px;border-radius:12px;width:140px;z-index:3;">
+          <div style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-bottom:4px;">COMPATIBILITY</div>
+          <div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--spark);">94%</div>
+          <div style="font-family:var(--f2);font-size:9px;font-weight:300;color:var(--t2);">Same dept · lab partners</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--s1);overflow:hidden;padding:11px 0;position:relative;">
+  <div id="marquee" style="display:flex;gap:0;white-space:nowrap;">
+    <div style="display:flex;gap:0;flex-shrink:0;" id="mq1"></div>
+    <div style="display:flex;gap:0;flex-shrink:0;" id="mq2"></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section style="padding:70px 32px;max-width:1200px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:48px;">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:14px;">Why FLINT</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;color:var(--t1);line-height:1;">Built different.<br>For campus life.</h2>
+  </div>
+  <div class="feat-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+    <div class="card" style="padding:24px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--spd);border:1px solid rgba(224,48,192,0.18);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;">🎓</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">College-only matching</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Only see verified students from your campus. No outsiders, no catfishing — just real people you might already know.</p>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--spark);border-radius:0;"></div>
+    </div>
+    <div class="card" style="padding:24px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--vid);border:1px solid rgba(139,92,246,0.18);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;">🎮</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Games over small talk</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Dare Roulette, Would You Rather, Story Builder. Break the ice without typing the word "hey" into the void.</p>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--vio);border-radius:0;"></div>
+    </div>
+    <div class="card" style="padding:24px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--rod);border:1px solid rgba(255,107,157,0.22);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;">🔐</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Compatibility-gated chat</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Unlock deeper conversations only after real interaction. Effort in, connection out — no ghost culture.</p>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--rose);border-radius:0;"></div>
+    </div>
+    <div class="card" style="padding:24px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--skd);border:1px solid rgba(56,189,248,0.18);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;">📍</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Campus-aware discovery</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Find people from your department, your events, your clubs. Context that Tinder never had.</p>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--sky);border-radius:0;"></div>
+    </div>
+    <div class="card" style="padding:24px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--spd);border:1px solid rgba(224,48,192,0.18);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;">💬</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">The Playroom</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">A private zone for matched couples — shared challenges, games, and activities that build emotional connection over time.</p>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--spark);border-radius:0;"></div>
+    </div>
+    <div class="card" style="padding:24px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:var(--vid);border:1px solid rgba(139,92,246,0.18);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px;">✅</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Verified identities</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">College email or ID verification on every profile. You know who you're talking to — and so does everyone else.</p>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--vio);border-radius:0;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding:60px 32px;max-width:1200px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:48px;">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:14px;">Getting started</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;color:var(--t1);">Three steps to your match.</h2>
+  </div>
+  <div class="steps-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+    <div style="text-align:center;padding:0 16px;">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--spd);border:1px solid rgba(224,48,192,0.25);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:800;font-size:18px;color:var(--spark);margin:0 auto 16px;">01</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Verify your college ID</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Sign up with your college email. We confirm you're actually enrolled — takes 30 seconds.</p>
+    </div>
+    <div style="text-align:center;padding:0 16px;">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--vid);border:1px solid rgba(139,92,246,0.25);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:800;font-size:18px;color:var(--vio);margin:0 auto 16px;">02</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Build your vibe profile</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Add your department, interests, personality traits, and what you're looking for. No generic bios.</p>
+    </div>
+    <div style="text-align:center;padding:0 16px;">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--rod);border:1px solid rgba(255,107,157,0.25);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:800;font-size:18px;color:var(--rose);margin:0 auto 16px;">03</div>
+      <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);margin-bottom:8px;">Match. Play. Connect.</div>
+      <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.7;">Swipe, play icebreaker games, and unlock real conversations with people who actually share your world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding:60px 32px;max-width:1200px;margin:0 auto;">
+  <div class="eyebrow" style="margin-bottom:28px;justify-content:center;">Real stories</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+    <div class="card" style="padding:22px;">
+      <div style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.8;margin-bottom:16px;font-style:italic;">"We sat 3 rows apart in Networks lab for a whole semester. FLINT told me we were a 91% match. Took one Dare Roulette to figure out the rest."</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;color:#fff;">RK</div>
+        <div>
+          <div style="font-family:var(--f1);font-weight:600;font-size:12px;color:var(--t1);">Rohan K.</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);">CSE · VIT Vellore</div>
+        </div>
+        <span class="pill pill-spark" style="margin-left:auto;">MATCHED</span>
+      </div>
+    </div>
+    <div class="card" style="padding:22px;">
+      <div style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.8;margin-bottom:16px;font-style:italic;">"Literally matched with someone from my photography club. We had 5 mutual friends and didn't even know we both had the app. This campus is tiny and FLINT found it anyway."</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--rose));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;color:#fff;">SM</div>
+        <div>
+          <div style="font-family:var(--f1);font-weight:600;font-size:12px;color:var(--t1);">Sanya M.</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);">ECE · BITS Pilani</div>
+        </div>
+        <span class="pill pill-vio" style="margin-left:auto;">DATING</span>
+      </div>
+    </div>
+    <div class="card" style="padding:22px;">
+      <div style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.8;margin-bottom:16px;font-style:italic;">"The Would You Rather game is genuinely fun. We played for 45 minutes before even talking about meeting up. Felt natural, not desperate."</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--spark));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;color:#fff;">AP</div>
+        <div>
+          <div style="font-family:var(--f1);font-weight:600;font-size:12px;color:var(--t1);">Arjun P.</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);">Mech · NIT Trichy</div>
+        </div>
+        <span class="pill pill-rose" style="margin-left:auto;">IN PLAYROOM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="padding:60px 32px;max-width:1200px;margin:0 auto 40px;">
+  <div class="card" style="padding:50px 40px;text-align:center;border-radius:24px;background:linear-gradient(135deg,rgba(224,48,192,0.08) 0%,rgba(139,92,246,0.08) 100%);border:1px solid rgba(224,48,192,0.15);">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:16px;">Join the waitlist</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;color:var(--t1);margin-bottom:14px;">Your campus. Your rules.<br>Your person.</h2>
+    <p style="font-family:var(--f2);font-size:14px;font-weight:300;color:var(--t2);margin-bottom:28px;">FLINT is live at 12 campuses and growing. Claim your spot before your college fills up.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-grad" style="font-size:15px;padding:14px 36px;">Get early access →</button>
+    </div>
+    <div style="font-family:var(--f3);font-size:9px;color:var(--t3);margin-top:14px;letter-spacing:.06em;">FREE FOREVER · COLLEGE EMAIL REQUIRED · NO STRANGERS</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--s1);">
+  <div style="font-family:var(--f1);font-weight:800;font-size:16px;letter-spacing:-.03em;color:var(--t1);">FL<span style="color:var(--spark);">INT</span></div>
+  <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;">© 2025 FLINT · BUILT FOR CAMPUS LIFE</div>
+  <div style="display:flex;gap:20px;">
+    <span style="font-family:var(--f2);font-size:12px;color:var(--t3);cursor:pointer;">Privacy</span>
+    <span style="font-family:var(--f2);font-size:12px;color:var(--t3);cursor:pointer;">Terms</span>
+    <span style="font-family:var(--f2);font-size:12px;color:var(--t3);cursor:pointer;">Safety</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById('heroPhone');
+if(canvas){
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio||1;
+  canvas.width = 200*dpr; canvas.height = 280*dpr; ctx.scale(dpr,dpr);
+  const g = ctx.createLinearGradient(0,0,200,280);
+  g.addColorStop(0,'rgba(224,48,192,0.45)');
+  g.addColorStop(0.5,'rgba(139,92,246,0.4)');
+  g.addColorStop(1,'rgba(56,189,248,0.3)');
+  ctx.fillStyle='#0f0e22'; ctx.fillRect(0,0,200,280);
+  ctx.fillStyle=g; ctx.fillRect(0,0,200,280);
+  for(let i=0;i<200;i+=5){
+    const h=Math.random()*80+20,y=(280-h)/2;
+    ctx.fillStyle='rgba(255,255,255,0.05)';
+    ctx.fillRect(i,y,3,h);
+  }
+}
+
+const items=['VERIFIED STUDENTS','CAMPUS MATCHES','DARE ROULETTE','PRIVACY FIRST','PLAYROOM','VIT VELLORE','BITS PILANI','NIT TRICHY','IIT BOMBAY','NO STRANGERS','REAL CONNECTIONS','DRAMA CLUB','CHESS CLUB','PHOTOGRAPHY'];
+const colors=['var(--spark)','var(--vio)','var(--rose)','var(--sky)'];
+function mkItem(text,i){
+  const s=document.createElement('span');
+  s.style.cssText=`font-family:var(--f3);font-size:10px;color:${colors[i%4]};padding:0 18px;border-right:1px solid var(--border);letter-spacing:.08em;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;`;
+  s.innerHTML=`<span style="width:4px;height:4px;border-radius:50%;background:${colors[i%4]};display:inline-block;flex-shrink:0;"></span>${text}`;
+  return s;
+}
+const mq1=document.getElementById('mq1'),mq2=document.getElementById('mq2');
+if(mq1&&mq2){
+  items.forEach((t,i)=>{mq1.appendChild(mkItem(t,i));mq2.appendChild(mkItem(t,i));});
+  let x=0,w=0;
+  requestAnimationFrame(function measure(){w=mq1.offsetWidth;});
+  let pos=0;
+  function tick(){pos-=.5;if(Math.abs(pos)>=w)pos=0;document.getElementById('marquee').style.transform=`translateX(${pos}px)`;requestAnimationFrame(tick);}
+  setTimeout(tick,300);
+}
+</script>

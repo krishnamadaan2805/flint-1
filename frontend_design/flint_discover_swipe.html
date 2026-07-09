@@ -1,0 +1,389 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--void:#07070f;--s1:#0c0b18;--s2:#111026;--card:#131226;--card2:#181730;--card3:#1e1d38;
+--border:rgba(255,255,255,0.06);--bmd:rgba(255,255,255,0.11);--bhi:rgba(255,255,255,0.18);
+--t1:#f0eeff;--t2:#9896b8;--t3:#4a4870;
+--spark:#e030c0;--spd:rgba(224,48,192,0.10);--spg:rgba(224,48,192,0.18);
+--vio:#8b5cf6;--vid:rgba(139,92,246,0.10);
+--rose:#ff6b9d;--rod:rgba(255,107,157,0.10);
+--sky:#38bdf8;--skd:rgba(56,189,248,0.09);
+--green:#22c55e;--amber:#f59e0b;
+--f1:'Plus Jakarta Sans',sans-serif;--f2:'DM Sans',sans-serif;--f3:'DM Mono',monospace;
+}
+body{background:var(--void);color:var(--t1);font-family:var(--f2);}
+.pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--f3);font-size:9px;padding:3px 9px;border-radius:100px;letter-spacing:.07em;}
+.pill-spark{background:rgba(224,48,192,0.13);border:1px solid rgba(224,48,192,0.25);color:var(--spark);}
+.pill-vio{background:rgba(139,92,246,0.13);border:1px solid rgba(139,92,246,0.25);color:var(--vio);}
+.pill-rose{background:rgba(255,107,157,0.13);border:1px solid rgba(255,107,157,0.25);color:var(--rose);}
+.pill-sky{background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.22);color:var(--sky);}
+.pill-green{background:rgba(34,197,94,0.10);border:1px solid rgba(34,197,94,0.22);color:var(--green);}
+.card-base{background:var(--card);border:1px solid var(--border);border-radius:20px;position:relative;overflow:hidden;}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(7,7,15,0.92);border-bottom:1px solid var(--border);}
+@media(max-width:680px){
+  .layout{grid-template-columns:1fr!important;}
+  .right-col{display:none!important;}
+  .filter-row{flex-wrap:wrap;}
+}
+</style>
+
+<div style="background:var(--void);min-height:100vh;">
+
+<div class="top-bar">
+  <div style="font-family:var(--f1);font-weight:800;font-size:18px;letter-spacing:-.04em;">FL<span style="color:var(--spark);">INT</span></div>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <div style="background:var(--s2);border:1px solid var(--border);border-radius:100px;padding:6px 14px;display:flex;align-items:center;gap:6px;">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="var(--spark)" stroke-width="1.5"/><path d="M8 4v4l3 3" stroke="var(--spark)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.06em;">VIT VELLORE</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div style="position:relative;cursor:pointer;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="var(--t2)" stroke-width="1.5" stroke-linecap="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="var(--t2)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div style="position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--spark);border-radius:50%;border:1.5px solid var(--void);"></div>
+    </div>
+    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;cursor:pointer;">YO</div>
+  </div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:20px 20px 40px;">
+
+  <!-- FILTER BAR -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;overflow-x:auto;padding-bottom:4px;" class="filter-row">
+    <div style="display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--bmd);border-radius:100px;padding:7px 14px;cursor:pointer;flex-shrink:0;">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M7 12h2" stroke="var(--spark)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.07em;">FILTERS</span>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:nowrap;">
+      <div id="f-dept" onclick="toggleFilter(this)" style="font-family:var(--f3);font-size:9px;padding:7px 13px;border-radius:100px;border:1px solid var(--border);color:var(--t3);cursor:pointer;letter-spacing:.06em;transition:all .15s;white-space:nowrap;">ECE ONLY</div>
+      <div id="f-event" onclick="toggleFilter(this)" style="font-family:var(--f3);font-size:9px;padding:7px 13px;border-radius:100px;border:1px solid var(--border);color:var(--t3);cursor:pointer;letter-spacing:.06em;transition:all .15s;white-space:nowrap;">SHARED EVENTS</div>
+      <div id="f-mutual" onclick="toggleFilter(this)" style="font-family:var(--f3);font-size:9px;padding:7px 13px;border-radius:100px;border:1px solid rgba(224,48,192,0.3);color:var(--spark);background:var(--spd);cursor:pointer;letter-spacing:.06em;transition:all .15s;white-space:nowrap;">5+ MUTUALS ✓</div>
+      <div id="f-year" onclick="toggleFilter(this)" style="font-family:var(--f3);font-size:9px;padding:7px 13px;border-radius:100px;border:1px solid var(--border);color:var(--t3);cursor:pointer;letter-spacing:.06em;transition:all .15s;white-space:nowrap;">SAME YEAR</div>
+      <div id="f-active" onclick="toggleFilter(this)" style="font-family:var(--f3);font-size:9px;padding:7px 13px;border-radius:100px;border:1px solid var(--border);color:var(--t3);cursor:pointer;letter-spacing:.06em;transition:all .15s;white-space:nowrap;">ACTIVE TODAY</div>
+    </div>
+    <div style="margin-left:auto;flex-shrink:0;display:flex;align-items:center;gap:8px;">
+      <span style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;">24 LEFT TODAY</span>
+      <div style="width:60px;height:4px;background:var(--s2);border-radius:100px;overflow:hidden;">
+        <div style="width:45%;height:100%;background:var(--spark);border-radius:100px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout" style="display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start;">
+
+    <!-- SWIPE CARD STACK + ACTIONS -->
+    <div>
+      <!-- Card stack visual -->
+      <div style="position:relative;margin-bottom:20px;">
+        <!-- Stack shadow cards -->
+        <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%) rotate(3deg);width:calc(100% - 40px);height:100%;background:var(--card2);border:1px solid var(--border);border-radius:24px;z-index:1;"></div>
+        <div style="position:absolute;top:5px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:calc(100% - 20px);height:100%;background:var(--card3);border:1px solid var(--border);border-radius:24px;z-index:2;"></div>
+
+        <!-- MAIN SWIPE CARD -->
+        <div id="mainCard" style="position:relative;z-index:3;background:var(--card);border:1px solid var(--bmd);border-radius:24px;overflow:hidden;cursor:grab;user-select:none;">
+
+          <!-- Photo area -->
+          <div style="position:relative;height:420px;">
+            <canvas id="swipeCanvas" style="width:100%;height:420px;display:block;"></canvas>
+
+            <!-- LIKE overlay -->
+            <div id="likeOverlay" style="position:absolute;inset:0;background:rgba(34,197,94,0.12);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;pointer-events:none;border-radius:24px 24px 0 0;">
+              <div style="background:rgba(34,197,94,0.9);color:#fff;font-family:var(--f1);font-weight:800;font-size:28px;padding:10px 28px;border-radius:12px;transform:rotate(-8deg);letter-spacing:.06em;">LIKE</div>
+            </div>
+            <!-- PASS overlay -->
+            <div id="passOverlay" style="position:absolute;inset:0;background:rgba(224,48,192,0.10);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;pointer-events:none;border-radius:24px 24px 0 0;">
+              <div style="background:rgba(200,40,100,0.9);color:#fff;font-family:var(--f1);font-weight:800;font-size:28px;padding:10px 28px;border-radius:12px;transform:rotate(8deg);letter-spacing:.06em;">PASS</div>
+            </div>
+
+            <!-- Photo dots -->
+            <div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;">
+              <div style="width:30px;height:3px;border-radius:100px;background:rgba(255,255,255,0.9);"></div>
+              <div style="width:20px;height:3px;border-radius:100px;background:rgba(255,255,255,0.35);"></div>
+              <div style="width:20px;height:3px;border-radius:100px;background:rgba(255,255,255,0.35);"></div>
+              <div style="width:20px;height:3px;border-radius:100px;background:rgba(255,255,255,0.35);"></div>
+            </div>
+
+            <!-- Match badge -->
+            <div style="position:absolute;top:16px;right:16px;background:rgba(7,7,15,0.75);border:1px solid rgba(255,255,255,0.12);border-radius:100px;padding:5px 11px;display:flex;align-items:center;gap:5px;">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M8 14s-6-4-6-8a4 4 0 0 1 8 0 4 4 0 0 1 4 4" stroke="var(--spark)" stroke-width="1.5" stroke-linecap="round"/><path d="M8 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0" fill="var(--spark)"/></svg>
+              <span style="font-family:var(--f1);font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">94%</span>
+            </div>
+
+            <!-- Bottom gradient info -->
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 20px 16px;background:linear-gradient(to top, rgba(7,7,15,1) 0%, rgba(7,7,15,0.7) 60%, transparent 100%);">
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px;">
+                <div>
+                  <div style="font-family:var(--f1);font-weight:800;font-size:24px;color:#fff;letter-spacing:-.02em;">Priya, 20</div>
+                  <div style="font-family:var(--f3);font-size:9px;color:rgba(255,255,255,0.55);margin-top:2px;letter-spacing:.06em;">ECE · 2ND YR · VIT</div>
+                </div>
+                <button onclick="openProfile()" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:#fff;font-family:var(--f2);font-size:11px;padding:7px 13px;border-radius:100px;cursor:pointer;">View profile</button>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span class="pill pill-spark">SAME BATCH</span>
+                <span class="pill pill-vio">CHESS CLUB</span>
+                <span class="pill pill-rose">3 MUTUALS</span>
+                <span class="pill pill-sky">ACTIVE NOW</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Context strip -->
+          <div style="padding:14px 18px;background:var(--s2);border-top:1px solid var(--border);">
+            <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.1em;margin-bottom:6px;">WHY FLINT MATCHED YOU</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <div style="width:5px;height:5px;border-radius:50%;background:var(--spark);flex-shrink:0;"></div>
+                <span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Both attended <span style="color:var(--t1);">Techzibition 2024</span></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <div style="width:5px;height:5px;border-radius:50%;background:var(--vio);flex-shrink:0;"></div>
+                <span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">ECE lab overlap <span style="color:var(--t1);">3 days/week</span></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <div style="width:5px;height:5px;border-radius:50%;background:var(--rose);flex-shrink:0;"></div>
+                <span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Mutual friend <span style="color:var(--t1);">Aarav Sharma</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;">
+        <button onclick="doPass()" style="width:54px;height:54px;border-radius:50%;background:var(--s2);border:1px solid var(--border);color:var(--t2);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;" title="Pass">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="var(--t2)" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button onclick="doGame()" style="width:48px;height:48px;border-radius:50%;background:var(--vid);border:1px solid rgba(139,92,246,0.25);color:var(--vio);cursor:pointer;display:flex;align-items:center;justify-content:center;" title="Send a game">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="14" rx="3" stroke="var(--vio)" stroke-width="1.5"/><path d="M8 13h2m1-1v2M16 13h2M6 6V4a2 2 0 0 1 4 0v2" stroke="var(--vio)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button onclick="doLike()" style="width:68px;height:68px;border-radius:50%;background:var(--spark);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(224,48,192,0.3);transition:all .15s;" title="Like">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#fff"/></svg>
+        </button>
+        <button onclick="doSuper()" style="width:48px;height:48px;border-radius:50%;background:var(--skd);border:1px solid rgba(56,189,248,0.25);color:var(--sky);cursor:pointer;display:flex;align-items:center;justify-content:center;" title="Super like">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="var(--sky)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+        <button onclick="doBoost()" style="width:54px;height:54px;border-radius:50%;background:var(--s2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;" title="Boost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- KEYBOARD HINT -->
+      <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;">
+        <span style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;">← PASS</span>
+        <span style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;">↑ SUPER</span>
+        <span style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;">→ LIKE</span>
+      </div>
+
+      <!-- TOAST notifications -->
+      <div id="toast" style="margin-top:14px;text-align:center;min-height:28px;">
+        <div id="toastInner" style="display:inline-block;padding:7px 18px;border-radius:100px;font-family:var(--f3);font-size:10px;letter-spacing:.07em;opacity:0;transition:opacity .3s;"></div>
+      </div>
+
+      <!-- QUICK PROFILE MODAL (inline below card) -->
+      <div id="profileModal" style="display:none;margin-top:16px;background:var(--card);border:1px solid var(--bmd);border-radius:20px;overflow:hidden;">
+        <div style="padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);">
+          <span style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);">Priya's full profile</span>
+          <button onclick="closeProfile()" style="background:var(--s2);border:1px solid var(--border);color:var(--t2);font-size:12px;padding:5px 12px;border-radius:100px;cursor:pointer;">Close</button>
+        </div>
+        <div style="padding:16px 18px;">
+          <p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:12px;">Into indie films, rainy-day playlists and Murakami. Won't shut up about film photography — probably developing a roll right now.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="pill pill-spark">Film Photography</span>
+            <span class="pill pill-vio">Indie Films</span>
+            <span class="pill pill-rose">Murakami</span>
+            <span class="pill pill-sky">Chess</span>
+            <span class="pill pill-vio">Lo-fi Music</span>
+            <span class="pill pill-rose">Night Drives</span>
+          </div>
+          <div style="background:var(--s2);border-radius:12px;padding:12px;border:1px solid var(--border);">
+            <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.08em;margin-bottom:6px;">PERSONALITY</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <span style="background:var(--card3);border:1px solid var(--border);border-radius:100px;padding:4px 11px;font-family:var(--f2);font-size:11px;color:var(--t2);">Introvert</span>
+              <span style="background:var(--card3);border:1px solid var(--border);border-radius:100px;padding:4px 11px;font-family:var(--f2);font-size:11px;color:var(--t2);">Night owl</span>
+              <span style="background:var(--card3);border:1px solid var(--border);border-radius:100px;padding:4px 11px;font-family:var(--f2);font-size:11px;color:var(--t2);">Creative</span>
+              <span style="background:var(--card3);border:1px solid var(--border);border-radius:100px;padding:4px 11px;font-family:var(--f2);font-size:11px;color:var(--t2);">Low-key romantic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="right-col" style="display:flex;flex-direction:column;gap:14px;">
+
+      <!-- TODAY'S QUEUE -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);"></div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.12em;margin-bottom:12px;">TODAY'S QUEUE</div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="queueList"></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-family:var(--f3);font-size:9px;color:var(--t3);text-align:center;letter-spacing:.06em;">12 MORE · REFRESHES AT MIDNIGHT</div>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);"></div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.12em;margin-bottom:12px;">ACTIVITY</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;flex-shrink:0;">AK</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Ananya liked you</div>
+              <div style="font-family:var(--f3);font-size:9px;color:var(--t3);">2 mins ago · 88% match</div>
+            </div>
+            <div style="width:8px;height:8px;border-radius:50%;background:var(--spark);flex-shrink:0;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--rose));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;flex-shrink:0;">RM</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Rohan matched!</div>
+              <div style="font-family:var(--f3);font-size:9px;color:var(--t3);">1 hr ago · CSE · 3rd yr</div>
+            </div>
+            <span class="pill pill-green" style="flex-shrink:0;">MATCH</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;flex-shrink:0;">KP</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Kavya viewed you</div>
+              <div style="font-family:var(--f3);font-size:9px;color:var(--t3);">3 hrs ago · ECE · 2nd yr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAMPUS SPOTLIGHT -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);"></div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.12em;margin-bottom:4px;">CAMPUS PULSE</div>
+        <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t3);margin-bottom:12px;">Active right now</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div style="background:var(--s2);border-radius:10px;padding:10px;text-align:center;border:1px solid var(--border);">
+            <div style="font-family:var(--f1);font-weight:800;font-size:20px;color:var(--spark);">247</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">ONLINE NOW</div>
+          </div>
+          <div style="background:var(--s2);border-radius:10px;padding:10px;text-align:center;border:1px solid var(--border);">
+            <div style="font-family:var(--f1);font-weight:800;font-size:20px;color:var(--vio);">34</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">NEW TODAY</div>
+          </div>
+        </div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;margin-bottom:7px;">HOT SPOTS</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--f2);font-size:11px;color:var(--t2);">Main Library</span>
+            <div style="display:flex;gap:3px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--spark);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--spark);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--spark);"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--f2);font-size:11px;color:var(--t2);">NST Café</span>
+            <div style="display:flex;gap:3px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--vio);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--vio);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--s2);border:1px solid var(--border);"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--f2);font-size:11px;color:var(--t2);">ECE Block</span>
+            <div style="display:flex;gap:3px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--rose);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--s2);border:1px solid var(--border);"></div>
+              <div style="width:6px;height:6px;border-radius:50%;background:var(--s2);border:1px solid var(--border);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEND A GAME CTA -->
+      <div style="background:linear-gradient(135deg,rgba(224,48,192,0.1),rgba(139,92,246,0.1));border:1px solid rgba(224,48,192,0.18);border-radius:18px;padding:16px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(224,48,192,0.3),transparent);"></div>
+        <div style="font-family:var(--f1);font-weight:700;font-size:13px;color:var(--t1);margin-bottom:5px;">Send a game instead</div>
+        <p style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);line-height:1.65;margin-bottom:12px;">Skip the awkward first message. Start with Dare Roulette and let the vibe decide.</p>
+        <button onclick="doGame()" style="width:100%;background:var(--spark);color:#fff;font-family:var(--f1);font-weight:700;font-size:12px;padding:10px;border-radius:10px;border:none;cursor:pointer;">Send Dare Roulette</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const profiles = [
+  {name:'Priya, 20',dept:'ECE · 2ND YR',match:94,pills:['SAME BATCH','CHESS CLUB','3 MUTUALS'],reason:'Shared Techzibition + ECE lab',c1:'rgba(224,48,192,0.5)',c2:'rgba(139,92,246,0.4)',c3:'rgba(56,189,248,0.3)',initials:'PS'},
+  {name:'Ananya, 21',dept:'CSE · 3RD YR',match:88,pills:['DRAMA CLUB','5 MUTUALS','SAME HOSTEL'],reason:'Drama club + Photography',c1:'rgba(139,92,246,0.5)',c2:'rgba(255,107,157,0.4)',c3:'rgba(224,48,192,0.3)',initials:'AK'},
+  {name:'Kavya, 19',dept:'MECH · 1ST YR',match:76,pills:['CHESS CLUB','GRAVITAS FEST'],reason:'Chess tournament + Gravitas',c1:'rgba(56,189,248,0.45)',c2:'rgba(139,92,246,0.4)',c3:'rgba(224,48,192,0.3)',initials:'KP'},
+  {name:'Divya, 20',dept:'IT · 2ND YR',match:82,pills:['4 MUTUALS','SAME YEAR'],reason:'Mutual Rohini + Film soc',c1:'rgba(255,107,157,0.45)',c2:'rgba(224,48,192,0.4)',c3:'rgba(139,92,246,0.35)',initials:'DM'},
+];
+let curIdx=0;
+
+function drawCard(cvs,c1,c2,c3,initials){
+  const dpr=window.devicePixelRatio||1;
+  cvs.width=cvs.offsetWidth*dpr; cvs.height=420*dpr;
+  const ctx=cvs.getContext('2d'); ctx.scale(dpr,dpr);
+  const w=cvs.offsetWidth,h=420;
+  const g=ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,c1);g.addColorStop(.5,c2);g.addColorStop(1,c3);
+  ctx.fillStyle='#0f0e22';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<w;i+=5){const bh=Math.random()*h*.7+h*.1;const by=(h-bh)/2;ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fillRect(i,by,3,bh);}
+  ctx.fillStyle='rgba(255,255,255,0.06)';ctx.beginPath();ctx.arc(w*.3,h*.35,w*.25,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.04)';ctx.beginPath();ctx.arc(w*.75,h*.25,w*.18,0,Math.PI*2);ctx.fill();
+  const isize=70;const ix=(w-isize)/2,iy=(h/2-isize/2)-20;
+  const ig=ctx.createLinearGradient(ix,iy,ix+isize,iy+isize);
+  ig.addColorStop(0,'rgba(255,255,255,0.2)');ig.addColorStop(1,'rgba(255,255,255,0.05)');
+  ctx.fillStyle=ig;ctx.beginPath();ctx.arc(ix+isize/2,iy+isize/2,isize/2,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font=`bold ${Math.round(22*dpr)}px Plus Jakarta Sans`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);
+  ctx.fillText(initials,ix+isize/2,iy+isize/2);
+}
+
+function updateCard(){
+  const p=profiles[curIdx%profiles.length];
+  const cvs=document.getElementById('swipeCanvas');
+  if(cvs) drawCard(cvs,p.c1,p.c2,p.c3,p.initials);
+  document.querySelector('#mainCard .photo-info-name').textContent=p.name;
+  document.querySelector('#mainCard .photo-info-dept').textContent=p.dept;
+  const pct=document.querySelector('.match-pct-val');
+  if(pct) pct.textContent=p.match+'%';
+}
+
+window.addEventListener('load',()=>{
+  const cvs=document.getElementById('swipeCanvas');
+  const p=profiles[0];
+  if(cvs) drawCard(cvs,p.c1,p.c2,p.c3,p.initials);
+
+  const queueColors=[['var(--spark)','var(--vio)'],['var(--vio)','var(--rose)'],['var(--rose)','var(--sky)'],['var(--sky)','var(--vio)']];
+  const queueData=[{name:'Ananya K.',dept:'CSE · 3rd yr',match:88},{name:'Kavya P.',dept:'Mech · 1st yr',match:76},{name:'Divya M.',dept:'IT · 2nd yr',match:82},{name:'Riya S.',dept:'ECE · 3rd yr',match:79}];
+  const ql=document.getElementById('queueList');
+  if(ql){queueData.forEach((q,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:10px;cursor:pointer;';const [c1,c2]=queueColors[i];row.innerHTML=`<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,${c1},${c2});display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;color:#fff;flex-shrink:0;">${q.name.split(' ').map(n=>n[0]).join('')}</div><div style="flex:1;min-width:0;"><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${q.name}</div><div style="font-family:var(--f3);font-size:9px;color:var(--t3);">${q.dept}</div></div><div style="font-family:var(--f1);font-weight:700;font-size:12px;color:var(--t3);">${q.match}%</div>`;ql.appendChild(row);});} });
+
+function showToast(msg,color){
+  const t=document.getElementById('toastInner');
+  if(!t) return;
+  t.textContent=msg;t.style.background=color||'rgba(34,197,94,0.15)';t.style.border='1px solid '+(color?color.replace('0.15','0.35'):'rgba(34,197,94,0.3)');t.style.color=color?'var(--rose)':'var(--green)';
+  t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2200);
+}
+
+window.doLike=function(){
+  const o=document.getElementById('likeOverlay');if(o){o.style.opacity='1';setTimeout(()=>o.style.opacity='0',600);}
+  curIdx++;showToast('Liked! Waiting to see if she matches...','rgba(34,197,94,0.15)');
+}
+window.doPass=function(){
+  const o=document.getElementById('passOverlay');if(o){o.style.opacity='1';setTimeout(()=>o.style.opacity='0',600);}
+  curIdx++;showToast('Passed. Next up...','rgba(224,48,192,0.12)');
+}
+window.doGame=function(){showToast('Dare Roulette sent to Priya!','rgba(139,92,246,0.15)');}
+window.doSuper=function(){showToast('Super liked Priya! She\'ll see this for sure.','rgba(56,189,248,0.12)');}
+window.doBoost=function(){showToast('Profile boosted for 30 mins','rgba(245,158,11,0.12)');}
+window.openProfile=function(){document.getElementById('profileModal').style.display='block';}
+window.closeProfile=function(){document.getElementById('profileModal').style.display='none';}
+window.toggleFilter=function(el){
+  const on=el.style.background.includes('spd')||el.style.color.includes('spark')||el.innerHTML.includes('✓');
+  if(on&&!el.innerHTML.includes('✓')){el.style.background='var(--spd)';el.style.border='1px solid rgba(224,48,192,0.3)';el.style.color='var(--spark)';el.innerHTML=el.innerHTML+' ✓';}
+  else{el.style.background='transparent';el.style.border='1px solid var(--border)';el.style.color='var(--t3)';el.innerHTML=el.innerHTML.replace(' ✓','');}
+}
+</script>

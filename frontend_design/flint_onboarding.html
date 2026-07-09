@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLINT · Join Your Campus</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --void:#07070f;--s1:#0c0b18;--s2:#111026;--card:#131226;--card2:#181730;--card3:#1e1d38;
+  --border:rgba(255,255,255,0.06);--bmd:rgba(255,255,255,0.11);--bhi:rgba(255,255,255,0.18);
+  --t1:#f0eeff;--t2:#9896b8;--t3:#4a4870;
+  --spark:#e030c0;--spd:rgba(224,48,192,0.10);--spg:rgba(224,48,192,0.20);
+  --vio:#8b5cf6;--vid:rgba(139,92,246,0.10);--vig:rgba(139,92,246,0.20);
+  --rose:#ff6b9d;--rod:rgba(255,107,157,0.10);
+  --sky:#38bdf8;--skd:rgba(56,189,248,0.09);
+  --amber:#f59e0b;--green:#22c55e;
+  --f1:'Plus Jakarta Sans',sans-serif;--f2:'DM Sans',sans-serif;--f3:'DM Mono',monospace;
+}
+html,body{height:100%;background:var(--void);color:var(--t1);font-family:var(--f2);overflow:hidden;}
+.screen{display:none;width:100%;height:100vh;position:relative;overflow:hidden;}
+.screen.active{display:flex;flex-direction:column;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.pill{display:inline-flex;align-items:center;font-family:var(--f3);font-size:9px;padding:3px 10px;border-radius:100px;letter-spacing:.07em;cursor:pointer;transition:all .15s;}
+.p-spark{background:var(--spd);border:1px solid rgba(224,48,192,0.25);color:var(--spark);}
+.p-vio{background:var(--vid);border:1px solid rgba(139,92,246,0.25);color:var(--vio);}
+.p-rose{background:var(--rod);border:1px solid rgba(255,107,157,0.25);color:var(--rose);}
+.p-sky{background:var(--skd);border:1px solid rgba(56,189,248,0.22);color:var(--sky);}
+.p-amber{background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.22);color:var(--amber);}
+.pill.selected{transform:scale(1.05);}
+.pill-spark-sel{background:rgba(224,48,192,0.22);border:1px solid rgba(224,48,192,0.5);color:var(--spark);}
+.pill-vio-sel{background:rgba(139,92,246,0.22);border:1px solid rgba(139,92,246,0.5);color:var(--vio);}
+.pill-rose-sel{background:rgba(255,107,157,0.22);border:1px solid rgba(255,107,157,0.5);color:var(--rose);}
+.inp{width:100%;background:var(--s2);border:1px solid var(--border);color:var(--t1);font-family:var(--f2);font-size:14px;padding:13px 16px;border-radius:12px;outline:none;transition:border-color .2s;}
+.inp:focus{border-color:rgba(224,48,192,0.45);}
+.inp::placeholder{color:var(--t3);}
+.btn-primary{background:var(--spark);color:#fff;font-family:var(--f1);font-weight:700;font-size:14px;padding:14px 32px;border-radius:100px;border:none;cursor:pointer;width:100%;transition:opacity .15s;}
+.btn-primary:hover{opacity:.9;}
+.btn-ghost{background:transparent;color:var(--t2);font-family:var(--f2);font-size:13px;padding:10px 20px;border-radius:100px;border:1px solid var(--border);cursor:pointer;width:100%;transition:border-color .15s;}
+.btn-ghost:hover{border-color:var(--bmd);}
+.progress-bar{height:3px;background:var(--s2);border-radius:100px;overflow:hidden;margin-bottom:32px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--spark),var(--vio));border-radius:100px;transition:width .5s cubic-bezier(.16,1,.3,1);}
+.ey{font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.ey::before{content:'';width:14px;height:1px;background:var(--spark);}
+.trait-opt{background:var(--s2);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .18s;text-align:left;}
+.trait-opt:hover{border-color:var(--bmd);}
+.trait-opt.sel{border-color:rgba(224,48,192,0.45);background:rgba(224,48,192,0.08);}
+.photo-slot{width:100%;aspect-ratio:3/4;background:var(--s2);border:2px dashed var(--border);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:border-color .18s;position:relative;overflow:hidden;}
+.photo-slot:hover{border-color:rgba(224,48,192,0.35);}
+.photo-slot.filled{border-style:solid;border-color:var(--bmd);}
+.dating-opt{background:var(--s2);border:1.5px solid var(--border);border-radius:16px;padding:16px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.dating-opt:hover{border-color:var(--bmd);transform:translateY(-1px);}
+.dating-opt.sel{border-color:rgba(224,48,192,0.5);background:rgba(224,48,192,0.08);}
+.dating-opt::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sparkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.2)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.fade-up{animation:fadeUp .5s ease forwards;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--s2);border:1px solid var(--border);transition:all .3s;cursor:pointer;}
+.step-dot.done{background:var(--spark);}
+.step-dot.active{background:var(--spark);width:24px;border-radius:100px;}
+select.inp{-webkit-appearance:none;appearance:none;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 0 — SPLASH / WELCOME
+═══════════════════════════════════════════════ -->
+<div class="screen active" id="s0">
+  <div class="orb" style="width:600px;height:600px;top:-150px;right:-120px;background:radial-gradient(circle,rgba(224,48,192,0.08) 0%,transparent 70%);filter:blur(100px);"></div>
+  <div class="orb" style="width:500px;height:500px;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);filter:blur(100px);"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;">
+    <div style="animation:fadeUp .5s .1s ease both;">
+      <div style="font-family:var(--f1);font-weight:800;font-size:52px;letter-spacing:-.05em;color:var(--t1);line-height:1;margin-bottom:6px;">FL<span style="background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">INT</span></div>
+      <div style="font-family:var(--f3);font-size:10px;color:var(--t3);letter-spacing:.2em;margin-bottom:48px;">COLLEGE · FIRST · DATING</div>
+    </div>
+    <div style="animation:fadeUp .5s .25s ease both;max-width:320px;margin-bottom:48px;">
+      <h1 style="font-family:var(--f1);font-weight:800;font-size:32px;letter-spacing:-.04em;line-height:1.05;color:var(--t1);margin-bottom:14px;">Your campus.<br>Your people.<br><span style="background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Your match.</span></h1>
+      <p style="font-family:var(--f2);font-size:14px;font-weight:300;color:var(--t2);line-height:1.75;">Only verified students from your college. No strangers, no guessing — just real people who share your world.</p>
+    </div>
+    <div style="animation:fadeUp .5s .4s ease both;width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px;">
+      <button class="btn-primary" onclick="go(1)">Get started →</button>
+      <button class="btn-ghost" onclick="go(1)">I already have an account</button>
+    </div>
+    <div style="animation:fadeUp .5s .55s ease both;margin-top:28px;display:flex;gap:20px;">
+      <div style="text-align:center;"><div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--t1);">4,200+</div><div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;">STUDENTS</div></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;"><div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--t1);">83%</div><div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;">MATCH RATE</div></div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;"><div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--t1);">12</div><div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;">CAMPUSES</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 1 — COLLEGE VERIFICATION
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s1">
+  <div class="orb" style="width:400px;height:400px;top:-80px;right:-60px;background:radial-gradient(circle,rgba(224,48,192,0.07) 0%,transparent 70%);filter:blur(90px);"></div>
+  <div style="padding:24px 24px 0;max-width:480px;width:100%;margin:0 auto;">
+    <div class="progress-bar"><div class="progress-fill" style="width:14%"></div></div>
+    <div style="display:flex;gap:6px;margin-bottom:32px;" id="dots1"></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 24px 40px;max-width:480px;width:100%;margin:0 auto;">
+    <div class="ey" style="margin-bottom:14px;animation:fadeUp .4s ease both;">Step 1 of 7</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:28px;letter-spacing:-.04em;color:var(--t1);margin-bottom:8px;animation:fadeUp .4s .08s ease both;">Verify your college.</h2>
+    <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:28px;animation:fadeUp .4s .14s ease both;">We only let in real students. Pick your college and we'll send a verification code to your official email.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;animation:fadeUp .4s .2s ease both;">
+      <div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">YOUR COLLEGE</div>
+        <select class="inp" id="college" onchange="updateCollegeEmail()">
+          <option value="">Select your college...</option>
+          <option value="vit">VIT Vellore</option>
+          <option value="bits">BITS Pilani</option>
+          <option value="nit">NIT Trichy</option>
+          <option value="iitb">IIT Bombay</option>
+          <option value="iitd">IIT Delhi</option>
+          <option value="manipal">Manipal University</option>
+          <option value="srm">SRM Institute</option>
+          <option value="other">Other...</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">COLLEGE EMAIL</div>
+        <input class="inp" type="email" id="collegeEmail" placeholder="yourname@vit.ac.in" />
+      </div>
+      <div id="verifyBox" style="display:none;background:var(--spd);border:1px solid rgba(224,48,192,0.2);border-radius:12px;padding:14px;">
+        <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.08em;margin-bottom:8px;">VERIFICATION CODE SENT</div>
+        <input class="inp" type="text" placeholder="Enter 6-digit code" maxlength="6" style="letter-spacing:.2em;font-size:18px;font-family:var(--f3);text-align:center;" oninput="checkCode(this)">
+        <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t3);margin-top:8px;text-align:center;">Didn't get it? <span style="color:var(--spark);cursor:pointer;">Resend</span></div>
+      </div>
+      <div id="sendBtn" style="margin-top:8px;">
+        <button class="btn-primary" onclick="sendVerification()">Send verification code</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin:4px 0;">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span style="font-family:var(--f3);font-size:9px;color:var(--t3);">OR</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+      <button class="btn-ghost" onclick="showIdUpload()">Upload student ID instead</button>
+    </div>
+    <div id="idUpload" style="display:none;margin-top:12px;background:var(--s2);border:2px dashed var(--border);border-radius:12px;padding:20px;text-align:center;">
+      <div style="font-size:28px;margin-bottom:8px;">🪪</div>
+      <div style="font-family:var(--f2);font-size:13px;color:var(--t2);margin-bottom:4px;">Drop your student ID here</div>
+      <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;">JPG / PNG · REVIEWED WITHIN 24H</div>
+    </div>
+    <div style="margin-top:14px;background:var(--s2);border-radius:12px;padding:12px;border:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="7" width="12" height="8" rx="2" stroke="var(--vio)" stroke-width="1.3"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="var(--vio)" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Your college email is never shown to other users. It's only for verification.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 2 — BASIC INFO
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="orb" style="width:400px;height:400px;top:-100px;left:-60px;background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);filter:blur(90px);"></div>
+  <div style="padding:24px 24px 0;max-width:480px;width:100%;margin:0 auto;">
+    <div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 24px 40px;max-width:480px;width:100%;margin:0 auto;">
+    <div class="ey" style="margin-bottom:14px;">Step 2 of 7</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:28px;letter-spacing:-.04em;color:var(--t1);margin-bottom:8px;">The basics.</h2>
+    <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:28px;">Quick stuff first — your name, age, and how you identify.</p>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">FIRST NAME</div>
+        <input class="inp" type="text" placeholder="What do people call you?" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">AGE</div>
+          <input class="inp" type="number" placeholder="18" min="18" max="26" />
+        </div>
+        <div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">YEAR</div>
+          <select class="inp">
+            <option value="">Year...</option>
+            <option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>PG / MBA</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">DEPARTMENT</div>
+        <select class="inp">
+          <option value="">Select your department...</option>
+          <option>CSE / IT</option><option>ECE / EEE</option><option>Mechanical</option><option>Civil</option><option>Chemical</option><option>MBA / Management</option><option>Science / Maths</option><option>Arts / Humanities</option><option>Medicine / Pharma</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:8px;">GENDER</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;" id="genderGrid">
+          <div class="trait-opt" onclick="selGender(this,'Man')"><div style="font-size:20px;margin-bottom:6px;">👨</div><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Man</div></div>
+          <div class="trait-opt" onclick="selGender(this,'Woman')"><div style="font-size:20px;margin-bottom:6px;">👩</div><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Woman</div></div>
+          <div class="trait-opt" onclick="selGender(this,'Non-binary')"><div style="font-size:20px;margin-bottom:6px;">🌈</div><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Non-binary</div></div>
+        </div>
+        <div style="margin-top:8px;">
+          <input class="inp" type="text" placeholder="Or type your own..." style="font-size:12px;padding:10px 14px;" />
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:6px;">HOMETOWN</div>
+        <input class="inp" type="text" placeholder="Where are you from?" />
+      </div>
+      <button class="btn-primary" onclick="go(3)" style="margin-top:8px;">Continue →</button>
+      <button class="btn-ghost" onclick="go(0)">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 3 — PHOTOS
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="orb" style="width:350px;height:350px;top:-60px;right:-40px;background:radial-gradient(circle,rgba(224,48,192,0.07) 0%,transparent 70%);filter:blur(80px);"></div>
+  <div style="padding:24px 24px 0;max-width:520px;width:100%;margin:0 auto;">
+    <div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 24px 40px;max-width:520px;width:100%;margin:0 auto;">
+    <div class="ey" style="margin-bottom:14px;">Step 3 of 7</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:28px;letter-spacing:-.04em;color:var(--t1);margin-bottom:8px;">Show up.</h2>
+    <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:24px;">Add at least 2 photos. Real ones — your campus crew already knows what you look like anyway.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div class="photo-slot filled" onclick="tapPhoto(this,0)" id="ph0">
+        <canvas id="phc0" style="width:100%;height:100%;position:absolute;inset:0;"></canvas>
+        <div style="position:absolute;bottom:8px;left:8px;background:var(--spark);color:#fff;font-family:var(--f3);font-size:8px;padding:3px 8px;border-radius:100px;letter-spacing:.05em;">MAIN</div>
+      </div>
+      <div class="photo-slot filled" onclick="tapPhoto(this,1)" id="ph1"><canvas id="phc1" style="width:100%;height:100%;position:absolute;inset:0;"></canvas></div>
+      <div class="photo-slot" onclick="tapPhoto(this,2)" id="ph2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="var(--t3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-top:6px;letter-spacing:.06em;">ADD PHOTO</span>
+      </div>
+      <div class="photo-slot" onclick="tapPhoto(this,3)" id="ph3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="var(--t3)" stroke-width="1.5" stroke-linecap="round"/></svg><span style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-top:6px;letter-spacing:.06em;">ADD PHOTO</span></div>
+      <div class="photo-slot" onclick="tapPhoto(this,4)" id="ph4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="var(--t3)" stroke-width="1.5" stroke-linecap="round"/></svg><span style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-top:6px;letter-spacing:.06em;">ADD PHOTO</span></div>
+      <div class="photo-slot" onclick="tapPhoto(this,5)" id="ph5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="var(--t3)" stroke-width="1.5" stroke-linecap="round"/></svg><span style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-top:6px;letter-spacing:.06em;">ADD PHOTO</span></div>
+    </div>
+    <div style="background:var(--s2);border-radius:12px;padding:12px 14px;border:1px solid var(--border);margin-bottom:20px;">
+      <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.08em;margin-bottom:6px;">PHOTO TIPS</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;align-items:center;gap:7px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;"></div><span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Clear face shot as your main photo</span></div>
+        <div style="display:flex;align-items:center;gap:7px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;"></div><span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Show your personality — clubs, events, hangouts</span></div>
+        <div style="display:flex;align-items:center;gap:7px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--rose);flex-shrink:0;"></div><span style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">No sunglasses in main photo — people want to see you</span></div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="go(4)">Continue →</button>
+    <button class="btn-ghost" onclick="go(2)" style="margin-top:8px;">Back</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 4 — INTERESTS
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s4">
+  <div class="orb" style="width:400px;height:400px;bottom:-80px;right:-60px;background:radial-gradient(circle,rgba(255,107,157,0.06) 0%,transparent 70%);filter:blur(90px);"></div>
+  <div style="padding:24px 24px 0;max-width:520px;width:100%;margin:0 auto;">
+    <div class="progress-bar"><div class="progress-fill" style="width:57%"></div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 24px 40px;max-width:520px;width:100%;margin:0 auto;">
+    <div class="ey" style="margin-bottom:14px;">Step 4 of 7</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:28px;letter-spacing:-.04em;color:var(--t1);margin-bottom:8px;">What are you into?</h2>
+    <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:8px;">Pick at least 5. This is how we find your people — the ones who'll actually get you.</p>
+    <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.06em;margin-bottom:18px;" id="interestCount">0 / 5 minimum selected</div>
+    <div id="interestGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;"></div>
+    <button class="btn-primary" onclick="go(5)" id="intBtn" style="opacity:.5;">Continue →</button>
+    <button class="btn-ghost" onclick="go(3)" style="margin-top:8px;">Back</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 5 — PERSONALITY TRAITS
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s5">
+  <div class="orb" style="width:400px;height:400px;top:-80px;left:-60px;background:radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 70%);filter:blur(90px);"></div>
+  <div style="padding:24px 24px 0;max-width:520px;width:100%;margin:0 auto;">
+    <div class="progress-bar"><div class="progress-fill" style="width:71%"></div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 24px 40px;max-width:520px;width:100%;margin:0 auto;">
+    <div class="ey" style="margin-bottom:14px;">Step 5 of 7</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:28px;letter-spacing:-.04em;color:var(--t1);margin-bottom:8px;">Who are you, really?</h2>
+    <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:24px;">Pick the traits that actually describe you — not the ideal version of you. Honest profiles get better matches.</p>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t2);letter-spacing:.07em;">INTROVERT</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t2);letter-spacing:.07em;">EXTROVERT</div>
+        </div>
+        <input type="range" min="0" max="100" value="30" class="inp" style="padding:0;border:none;background:transparent;height:auto;" oninput="updateSlider(this,0)">
+        <div id="sl0" style="font-family:var(--f3);font-size:9px;color:var(--spark);text-align:center;margin-top:5px;letter-spacing:.06em;">Leaning introvert</div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t2);letter-spacing:.07em;">VERY CHILL</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t2);letter-spacing:.07em;">VERY INTENSE</div>
+        </div>
+        <input type="range" min="0" max="100" value="65" class="inp" style="padding:0;border:none;background:transparent;height:auto;" oninput="updateSlider(this,1)">
+        <div id="sl1" style="font-family:var(--f3);font-size:9px;color:var(--spark);text-align:center;margin-top:5px;letter-spacing:.06em;">Leaning intense</div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t2);letter-spacing:.07em;">HOMEBODY</div>
+          <div style="font-family:var(--f3);font-size:9px;color:var(--t2);letter-spacing:.07em;">ADVENTUROUS</div>
+        </div>
+        <input type="range" min="0" max="100" value="55" class="inp" style="padding:0;border:none;background:transparent;height:auto;" oninput="updateSlider(this,2)">
+        <div id="sl2" style="font-family:var(--f3);font-size:9px;color:var(--spark);text-align:center;margin-top:5px;letter-spacing:.06em;">Balanced</div>
+      </div>
+    </div>
+    <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:10px;">PICK YOUR VIBE WORDS</div>
+    <div id="traitGrid" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px;"></div>
+    <button class="btn-primary" onclick="go(6)">Continue →</button>
+    <button class="btn-ghost" onclick="go(4)" style="margin-top:8px;">Back</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 6 — WHAT YOU'RE LOOKING FOR
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s6">
+  <div class="orb" style="width:400px;height:400px;top:-60px;right:-60px;background:radial-gradient(circle,rgba(224,48,192,0.08) 0%,transparent 70%);filter:blur(80px);"></div>
+  <div style="padding:24px 24px 0;max-width:480px;width:100%;margin:0 auto;">
+    <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:0 24px 40px;max-width:480px;width:100%;margin:0 auto;">
+    <div class="ey" style="margin-bottom:14px;">Step 6 of 7</div>
+    <h2 style="font-family:var(--f1);font-weight:800;font-size:28px;letter-spacing:-.04em;color:var(--t1);margin-bottom:8px;">What are you here for?</h2>
+    <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.75;margin-bottom:24px;">Be honest — it filters your matches so nobody wastes each other's time.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;" id="datingGrid">
+      <div class="dating-opt sel" onclick="selDating(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:24px;">💞</div>
+          <div>
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);margin-bottom:2px;">Something real</div>
+            <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Looking for a proper relationship — the nervous-texting, can't-stop-thinking-about-them kind.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dating-opt" onclick="selDating(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:24px;">✨</div>
+          <div>
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);margin-bottom:2px;">See where it goes</div>
+            <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Not forcing anything. Open to it turning into something, not stressed if it doesn't.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dating-opt" onclick="selDating(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:24px;">🤝</div>
+          <div>
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);margin-bottom:2px;">Campus friends first</div>
+            <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Prefer to start as friends who hang out on campus. If sparks fly, great.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dating-opt" onclick="selDating(this)">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:24px;">🎓</div>
+          <div>
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);margin-bottom:2px;">Study partner / collab</div>
+            <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);">Genuinely just here for the smart, driven people to work alongside.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:.08em;margin-bottom:10px;">I'M INTERESTED IN</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:20px;" id="prefGrid">
+        <div class="trait-opt sel" onclick="selPref(this,'Women')"><div style="font-size:18px;margin-bottom:5px;">👩</div><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Women</div></div>
+        <div class="trait-opt" onclick="selPref(this,'Men')"><div style="font-size:18px;margin-bottom:5px;">👨</div><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Men</div></div>
+        <div class="trait-opt" onclick="selPref(this,'Everyone')"><div style="font-size:18px;margin-bottom:5px;">🌈</div><div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);">Everyone</div></div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="go(7)">Continue →</button>
+    <button class="btn-ghost" onclick="go(5)" style="margin-top:8px;">Back</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCREEN 7 — MATCH SUCCESS / ALL DONE
+═══════════════════════════════════════════════ -->
+<div class="screen" id="s7">
+  <div class="orb" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(224,48,192,0.1) 0%,transparent 60%);filter:blur(80px);"></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;position:relative;z-index:1;">
+    <div style="animation:fadeUp .5s ease both;">
+      <div id="sparkAnim" style="font-size:60px;margin-bottom:24px;animation:pulse 2s ease-in-out infinite;">✨</div>
+      <h2 style="font-family:var(--f1);font-weight:800;font-size:34px;letter-spacing:-.04em;color:var(--t1);margin-bottom:10px;">You're in.</h2>
+      <p style="font-family:var(--f2);font-size:14px;font-weight:300;color:var(--t2);line-height:1.75;max-width:300px;margin:0 auto 32px;">Your profile is live. <span style="color:var(--spark);font-weight:500;">247 students</span> from your campus are already on FLINT.</p>
+    </div>
+    <div style="animation:fadeUp .5s .2s ease both;width:100%;max-width:340px;margin-bottom:28px;">
+      <div style="background:var(--card);border:1px solid var(--bmd);border-radius:18px;padding:18px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);"></div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--spark);letter-spacing:.1em;margin-bottom:10px;">YOUR FIRST MATCH IS WAITING</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:800;font-size:16px;flex-shrink:0;">PS</div>
+          <div style="text-align:left;">
+            <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);">Priya, 20</div>
+            <div style="font-family:var(--f3);font-size:9px;color:var(--t3);margin-top:2px;">ECE · 2nd yr · VIT</div>
+          </div>
+          <div style="margin-left:auto;text-align:right;">
+            <div style="font-family:var(--f1);font-weight:800;font-size:22px;background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">94%</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">MATCH</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="animation:fadeUp .5s .35s ease both;width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px;">
+      <button class="btn-primary" onclick="alert('Opening discover screen...')">Start discovering →</button>
+      <button class="btn-ghost" onclick="go(6)">Edit my profile first</button>
+    </div>
+    <div style="animation:fadeUp .5s .5s ease both;margin-top:20px;display:flex;gap:20px;">
+      <div style="text-align:center;"><div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;margin-bottom:4px;">VERIFIED ID</div><div style="color:var(--green);font-size:16px;">✓</div></div>
+      <div style="text-align:center;"><div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;margin-bottom:4px;">PRIVACY ON</div><div style="color:var(--green);font-size:16px;">✓</div></div>
+      <div style="text-align:center;"><div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;margin-bottom:4px;">CAMPUS ONLY</div><div style="color:var(--green);font-size:16px;">✓</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var curScreen=0;
+function go(n){
+  document.getElementById('s'+curScreen).classList.remove('active');
+  curScreen=n;
+  var s=document.getElementById('s'+n);
+  s.classList.add('active');
+  s.scrollTop=0;
+  if(n===1) buildDots(n,7);
+  if(n===3) buildPhotos();
+  if(n===4) buildInterests();
+  if(n===5) buildTraits();
+}
+
+function buildDots(cur,total){
+  var c=document.getElementById('dots1');
+  if(!c) return;
+  c.innerHTML='';
+  for(var i=1;i<=total;i++){
+    var d=document.createElement('div');
+    d.className='step-dot'+(i<cur?' done':i===cur?' active':'');
+    c.appendChild(d);
+  }
+}
+
+function selGender(el,g){document.querySelectorAll('#genderGrid .trait-opt').forEach(function(x){x.classList.remove('sel');});el.classList.add('sel');}
+function selPref(el,p){document.querySelectorAll('#prefGrid .trait-opt').forEach(function(x){x.classList.remove('sel');});el.classList.add('sel');}
+function selDating(el){document.querySelectorAll('#datingGrid .dating-opt').forEach(function(x){x.classList.remove('sel');});el.classList.add('sel');}
+
+function updateCollegeEmail(){
+  var v=document.getElementById('college').value;
+  var em=document.getElementById('collegeEmail');
+  var map={vit:'@vit.ac.in',bits:'@pilani.bits-pilani.ac.in',nit:'@nitt.edu',iitb:'@iitb.ac.in',iitd:'@iitd.ac.in',manipal:'@learner.manipal.edu',srm:'@srmist.edu.in'};
+  if(map[v]) em.placeholder='yourname'+map[v];
+}
+function sendVerification(){
+  var em=document.getElementById('collegeEmail').value;
+  if(!em){document.getElementById('collegeEmail').focus();return;}
+  document.getElementById('verifyBox').style.display='block';
+  document.getElementById('sendBtn').innerHTML='<button class="btn-ghost" onclick="resend()">Resend code</button>';
+}
+function showIdUpload(){document.getElementById('idUpload').style.display='block';}
+function checkCode(inp){if(inp.value.length===6){go(2);}}
+
+var selectedInterests=[];
+var interests=[
+  {label:'Film Photography',color:'spark'},{label:'Indie Films',color:'vio'},{label:'Lo-fi Music',color:'rose'},{label:'Chess',color:'sky'},
+  {label:'Reading',color:'vio'},{label:'Night Drives',color:'spark'},{label:'Cooking',color:'amber'},{label:'Café Hopping',color:'rose'},
+  {label:'Sketching',color:'vio'},{label:'Gaming',color:'sky'},{label:'Coding Projects',color:'spark'},{label:'Dance',color:'rose'},
+  {label:'Drama Club',color:'amber'},{label:'Cricket',color:'sky'},{label:'Badminton',color:'vio'},{label:'Trekking',color:'spark'},
+  {label:'Anime',color:'rose'},{label:'Memes',color:'amber'},{label:'Poetry',color:'vio'},{label:'Astrophysics',color:'sky'},
+  {label:'Startups',color:'spark'},{label:'Fashion',color:'rose'},{label:'Travel',color:'amber'},{label:'Gym',color:'vio'},
+  {label:'Stand-up Comedy',color:'sky'},{label:'Music Production',color:'spark'},{label:'Debate',color:'rose'},{label:'Volunteering',color:'amber'}
+];
+var colorMap={spark:'p-spark',vio:'p-vio',rose:'p-rose',sky:'p-sky',amber:'p-amber'};
+
+function buildInterests(){
+  var g=document.getElementById('interestGrid');
+  if(!g||g.children.length>0) return;
+  interests.forEach(function(it){
+    var p=document.createElement('span');
+    p.className='pill '+colorMap[it.color];
+    p.textContent=it.label;
+    p.style.fontSize='10px';p.style.padding='5px 13px';p.style.cursor='pointer';
+    p.onclick=function(){
+      var idx=selectedInterests.indexOf(it.label);
+      if(idx>-1){selectedInterests.splice(idx,1);p.classList.remove('selected','pill-spark-sel','pill-vio-sel','pill-rose-sel');p.className='pill '+colorMap[it.color];p.style.fontSize='10px';p.style.padding='5px 13px';}
+      else{selectedInterests.push(it.label);p.classList.add('selected','pill-'+it.color+'-sel');p.style.transform='scale(1.05)';}
+      var c=document.getElementById('interestCount');
+      c.textContent=selectedInterests.length+' / 5 minimum selected';
+      c.style.color=selectedInterests.length>=5?'var(--green)':'var(--t3)';
+      document.getElementById('intBtn').style.opacity=selectedInterests.length>=5?'1':'0.5';
+    };
+    g.appendChild(p);
+  });
+}
+
+var selectedTraits=[];
+var traits=['Night owl','Morning person','Overthinker','Go with the flow','Loyal','Flaky sometimes','Creative','Analytical','Romantic','Practical','Talkative','More of a listener','Foodie','Fitness freak','Movie buff','Bookworm','Meme lord','Deep convos only','Gym and chill','Artsy'];
+function buildTraits(){
+  var g=document.getElementById('traitGrid');
+  if(!g||g.children.length>0) return;
+  traits.forEach(function(t){
+    var p=document.createElement('span');
+    p.className='pill p-vio';
+    p.textContent=t;p.style.fontSize='10px';p.style.padding='5px 13px';
+    p.onclick=function(){
+      var idx=selectedTraits.indexOf(t);
+      if(idx>-1){selectedTraits.splice(idx,1);p.className='pill p-vio';p.style.fontSize='10px';p.style.padding='5px 13px';}
+      else{selectedTraits.push(t);p.className='pill pill-vio-sel selected';p.style.fontSize='10px';p.style.padding='5px 13px';}
+    };
+    g.appendChild(p);
+  });
+}
+
+var sliderLabels=[[0,'Full introvert',25,'Leaning introvert',50,'Balanced',75,'Leaning extrovert',100,'Full extrovert'],[0,'Very chill',33,'Mostly chill',50,'Balanced',66,'Leaning intense',100,'Very intense'],[0,'Total homebody',33,'Mostly homebody',50,'Balanced',66,'Leaning adventurous',100,'Full explorer']];
+function updateSlider(el,idx){
+  var v=parseInt(el.value);
+  var pairs=sliderLabels[idx];
+  var label='Balanced';
+  for(var i=0;i<pairs.length-2;i+=2){if(v<=pairs[i+2]){label=pairs[i+1];break;} label=pairs[pairs.length-1];}
+  document.getElementById('sl'+idx).textContent=label;
+}
+
+function buildPhotos(){
+  var colors=[['rgba(224,48,192,0.5)','rgba(139,92,246,0.4)','rgba(56,189,248,0.3)'],['rgba(139,92,246,0.5)','rgba(255,107,157,0.4)','rgba(224,48,192,0.3)']];
+  [0,1].forEach(function(i){
+    var cv=document.getElementById('phc'+i);
+    if(!cv) return;
+    var dpr=window.devicePixelRatio||1;
+    cv.width=cv.offsetWidth*dpr;cv.height=cv.offsetHeight*dpr;
+    var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+    var w=cv.offsetWidth,h=cv.offsetHeight;
+    var g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,colors[i][0]);g.addColorStop(.5,colors[i][1]);g.addColorStop(1,colors[i][2]);
+    ctx.fillStyle='#0f0e22';ctx.fillRect(0,0,w,h);
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    for(var j=0;j<w;j+=4){var bh=Math.random()*h*.7+h*.1;ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fillRect(j,(h-bh)/2,2,bh);}
+  });
+}
+
+var tapCount={};
+function tapPhoto(el,idx){
+  tapCount[idx]=(tapCount[idx]||0)+1;
+  if(tapCount[idx]%2===1&&idx>=2){
+    var cv=document.createElement('canvas');
+    cv.id='phc'+idx;cv.style.cssText='width:100%;height:100%;position:absolute;inset:0;';
+    el.innerHTML='';el.appendChild(cv);
+    el.classList.add('filled');
+    setTimeout(function(){
+      var dpr=window.devicePixelRatio||1;
+      cv.width=cv.offsetWidth*dpr;cv.height=cv.offsetHeight*dpr;
+      var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+      var w=cv.offsetWidth,h=cv.offsetHeight;
+      var hues=['rgba(56,189,248,0.4)','rgba(255,107,157,0.4)','rgba(245,158,11,0.35)','rgba(34,197,94,0.3)'];
+      var g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,hues[idx%4]);g.addColorStop(1,'rgba(139,92,246,0.3)');
+      ctx.fillStyle='#0f0e22';ctx.fillRect(0,0,w,h);
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      for(var j=0;j<w;j+=4){var bh=Math.random()*h*.6+h*.1;ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fillRect(j,(h-bh)/2,2,bh);}
+    },50);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<title>FLINT - Find Your Campus Crush</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --void: #07070f;
+    --s1: #0c0b18;
+    --s2: #111026;
+    --card: #131226;
+    --card2: #181730;
+    --card3: #1e1d38;
+    --border: rgba(255,255,255,0.06);
+    --bmd: rgba(255,255,255,0.10);
+    --bhi: rgba(255,255,255,0.17);
+    --t1: #f0eeff;
+    --t2: #9896b8;
+    --t3: #4a4870;
+    --spark: #e030c0;
+    --spd: rgba(224,48,192,0.10);
+    --spg: rgba(224,48,192,0.22);
+    --vio: #8b5cf6;
+    --vid: rgba(139,92,246,0.10);
+    --vig: rgba(139,92,246,0.20);
+    --rose: #ff6b9d;
+    --rod: rgba(255,107,157,0.10);
+    --cyan: #38bdf8;
+    --f1: 'Plus Jakarta Sans', sans-serif;
+    --f2: 'DM Sans', sans-serif;
+    --f3: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--void); color: var(--t1); font-family: var(--f2); line-height: 1.6; overflow-x: hidden; }
+
+  /* Background Orbs */
+  .orb { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+  .orb1 { width: 500px; height: 500px; top: -150px; right: -100px; background: radial-gradient(circle, rgba(224,48,192,0.08) 0%, transparent 70%); }
+  .orb2 { width: 400px; height: 400px; bottom: 10%; left: -120px; background: radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%); }
+
+  /* Hero Gradient Circles */
+  .hero-ambience { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .orb-circle { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: orbit 15s ease-in-out infinite; }
+  .orb-circle1 { width: 300px; height: 300px; top: 10%; left: -5%; background: radial-gradient(circle, rgba(224,48,192,0.3), transparent); animation: orbit 20s ease-in-out infinite; }
+  .orb-circle2 { width: 250px; height: 250px; top: 50%; right: 5%; background: radial-gradient(circle, rgba(139,92,246,0.25), transparent); animation: orbit 25s ease-in-out infinite reverse; }
+  .orb-circle3 { width: 280px; height: 280px; bottom: 10%; left: 20%; background: radial-gradient(circle, rgba(56,189,248,0.2), transparent); animation: orbit 22s ease-in-out infinite 3s; }
+  .orb-circle4 { width: 220px; height: 220px; top: 25%; right: 25%; background: radial-gradient(circle, rgba(255,107,157,0.2), transparent); animation: orbit 18s ease-in-out infinite reverse 2s; }
+  @keyframes orbit { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(30px, -30px) scale(1.1); } 50% { transform: translate(-20px, 30px) scale(0.9); } 75% { transform: translate(40px, 20px) scale(1.05); } }
+
+  /* Navigation */
+  header { position: sticky; top: 0; z-index: 100; background: rgba(7,7,15,0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; max-width: 1400px; margin: 0 auto; }
+  .logo { font-family: var(--f3); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--spark); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-family: var(--f2); font-size: 13px; color: var(--t2); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--t1); }
+  .nav-cta { background: linear-gradient(135deg, var(--spark), #d027b0); color: var(--void); font-family: var(--f1); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 100px; border: 1px solid rgba(224,48,192,0.3); cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 20px rgba(224,48,192,0.2); }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224,48,192,0.35); }
+
+  /* Main Content Wrapper */
+  .container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+  /* Hero Section */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 80px 0; min-height: 90vh; }
+  .hero-left h1 { font-family: var(--f1); font-weight: 800; font-size: 56px; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 20px; }
+  .hero-left h1 { background: linear-gradient(135deg, var(--t1) 0%, var(--t1) 70%, rgba(224,48,192,0.3) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-left .hl { background: linear-gradient(135deg, var(--spark), var(--vio)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-left p { font-family: var(--f2); font-size: 16px; font-weight: 300; color: var(--t2); line-height: 1.8; margin-bottom: 32px; }
+  .hero-ctas { display: flex; gap: 12px; }
+  .cta-primary { background: linear-gradient(135deg, var(--spark), #d027b0); color: var(--void); font-family: var(--f1); font-weight: 700; font-size: 14px; padding: 14px 32px; border-radius: 100px; border: 1px solid rgba(224,48,192,0.4); cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 30px rgba(224,48,192,0.25); }
+  .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 50px rgba(224,48,192,0.4); }
+  .cta-ghost { background: transparent; color: var(--t1); font-family: var(--f1); font-weight: 600; font-size: 14px; padding: 14px 32px; border-radius: 100px; border: 1px solid var(--bhi); cursor: pointer; transition: all 0.3s; }
+  .cta-ghost:hover { border-color: var(--t1); }
+
+  .hero-right { position: relative; height: 550px; background: linear-gradient(135deg, rgba(224,48,192,0.05) 0%, transparent 50%, rgba(139,92,246,0.05) 100%); border-radius: 28px; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; inset: 0; background-image: url('https://tse2.mm.bing.net/th/id/OIP.inyabEIK0NpUGxgBT7JgkAHaHa?w=626&h=626&rs=1&pid=ImgDetMain&o=7&rm=3'); background-size: cover; background-position: center; opacity: 0.7; pointer-events: none; z-index: 0; }
+  .hero-right::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(224,48,192,0.08), transparent 50%), radial-gradient(circle at 20% 80%, rgba(139,92,246,0.08), transparent 50%); pointer-events: none; z-index: 1; }
+
+  .hero-card { position: absolute; width: 320px; background: linear-gradient(135deg, rgba(19,18,38,0.8) 0%, rgba(24,23,48,0.6) 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 24px; backdrop-filter: blur(20px); overflow: hidden; transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1); z-index: 10; }
+  .hero-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(224,48,192,0.4), transparent); }
+  .hero-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(224,48,192,0.1), transparent 70%); pointer-events: none; }
+
+  .hero-card1 { top: 40px; right: 50px; box-shadow: 0 25px 70px rgba(224,48,192,0.2), inset 0 1px 0 rgba(255,255,255,0.1); border: 1px solid rgba(224,48,192,0.2); animation: float 6s ease-in-out infinite; }
+  .hero-card1:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 40px 100px rgba(224,48,192,0.35), inset 0 1px 0 rgba(255,255,255,0.2); }
+
+  .hero-card2 { top: 300px; right: 20px; opacity: 0.9; box-shadow: 0 20px 60px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.08); border: 1px solid rgba(139,92,246,0.15); animation: float 7s ease-in-out infinite 1s; }
+  .hero-card2:hover { opacity: 1; transform: translateY(-8px) scale(1.01); box-shadow: 0 30px 80px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.15); }
+
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+  @keyframes float-delayed { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+  .card-head { font-family: var(--f3); font-weight: 600; font-size: 9px; color: var(--t2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .card-head::before { content: ''; width: 8px; height: 8px; background: linear-gradient(135deg, var(--spark), var(--vio)); border-radius: 50%; }
+  .card-stat { font-family: var(--f1); font-weight: 800; font-size: 32px; background: linear-gradient(135deg, var(--spark), var(--vio)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 8px; }
+  .card-label { font-family: var(--f3); font-size: 8px; color: var(--t3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 6px; }
+
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f3); font-size: 9px; padding: 4px 10px; border-radius: 100px; letter-spacing: 0.08em; margin-top: 8px; margin-right: 8px; transition: all 0.3s; }
+  .pill-spark { background: linear-gradient(135deg, rgba(224,48,192,0.12) 0%, rgba(224,48,192,0.05) 100%); border: 1px solid rgba(224,48,192,0.35); color: var(--spark); }
+  .pill-spark:hover { border-color: rgba(224,48,192,0.6); }
+  .pill-vio { background: linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(139,92,246,0.05) 100%); border: 1px solid rgba(139,92,246,0.35); color: var(--vio); }
+  .pill-vio:hover { border-color: rgba(139,92,246,0.6); }
+  .pill-rose { background: linear-gradient(135deg, rgba(255,107,157,0.12) 0%, rgba(255,107,157,0.05) 100%); border: 1px solid rgba(255,107,157,0.35); color: var(--rose); }
+  .pill-rose:hover { border-color: rgba(255,107,157,0.6); }
+
+  /* Features Section */
+  .features { padding: 80px 0; }
+  .section-head { font-family: var(--f3); font-size: 9px; color: var(--spark); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section-head::before { content: ''; width: 16px; height: 1px; background: var(--spark); }
+  .section-title { font-family: var(--f1); font-weight: 800; font-size: 40px; line-height: 1.2; margin-bottom: 12px; color: var(--t1); background: linear-gradient(135deg, var(--t1) 0%, var(--t1) 60%, rgba(224,48,192,0.4) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .section-desc { font-family: var(--f2); font-size: 15px; color: var(--t2); max-width: 600px; margin-bottom: 48px; line-height: 1.8; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-card { background: linear-gradient(135deg, rgba(19,18,38,0.6) 0%, rgba(24,23,48,0.3) 100%); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; padding: 28px 24px; transition: all 0.4s; position: relative; overflow: hidden; }
+  .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(224,48,192,0.3), transparent); }
+  .feature-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 0% 0%, rgba(224,48,192,0.05), transparent 50%); pointer-events: none; }
+  .feature-card:hover { border-color: rgba(224,48,192,0.3); background: linear-gradient(135deg, rgba(224,48,192,0.08) 0%, rgba(139,92,246,0.05) 100%); transform: translateY(-6px); box-shadow: 0 25px 60px rgba(224,48,192,0.1); }
+
+  .feature-icon { font-size: 32px; margin-bottom: 16px; }
+  .feature-name { font-family: var(--f1); font-weight: 600; font-size: 16px; color: var(--t1); margin-bottom: 8px; }
+  .feature-desc { font-family: var(--f2); font-size: 13px; color: var(--t2); line-height: 1.7; }
+
+  /* Stats Section */
+  .stats { padding: 80px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+  .stat-item { background: linear-gradient(135deg, rgba(19,18,38,0.5) 0%, rgba(24,23,48,0.3) 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px 24px; text-align: center; position: relative; overflow: hidden; transition: all 0.4s; }
+  .stat-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(139,92,246,0.3), transparent); }
+  .stat-item::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% -50%, rgba(139,92,246,0.08), transparent 70%); pointer-events: none; }
+  .stat-item:hover { border-color: rgba(139,92,246,0.3); transform: translateY(-4px); box-shadow: 0 20px 50px rgba(139,92,246,0.12); }
+  .stat-number { font-family: var(--f1); font-weight: 800; font-size: 42px; background: linear-gradient(135deg, var(--spark), var(--vio)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-text { font-family: var(--f2); font-size: 13px; color: var(--t2); margin-top: 8px; }
+
+  /* Social Proof Section */
+  .testimonials { padding: 80px 0; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  .testimonial { background: linear-gradient(135deg, rgba(19,18,38,0.6) 0%, rgba(24,23,48,0.4) 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 28px; position: relative; overflow: hidden; transition: all 0.4s; }
+  .testimonial::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,107,157,0.4), transparent); }
+  .testimonial::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 100% 0%, rgba(224,48,192,0.08), transparent 60%); pointer-events: none; }
+  .testimonial:hover { border-color: rgba(255,107,157,0.3); transform: translateY(-6px); box-shadow: 0 25px 60px rgba(255,107,157,0.12); }
+  .testimonial-text { font-family: var(--f2); font-size: 13px; color: var(--t2); line-height: 1.8; margin-bottom: 16px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--spark), var(--vio)); display: flex; align-items: center; justify-content: center; font-family: var(--f1); font-weight: 700; color: white; font-size: 14px; }
+  .author-info { }
+  .author-name { font-family: var(--f1); font-weight: 600; font-size: 13px; color: var(--t1); }
+  .author-meta { font-family: var(--f3); font-size: 8px; color: var(--t3); }
+
+  /* CTA Section */
+  .cta-section { padding: 80px 0; text-align: center; background: linear-gradient(135deg, rgba(224,48,192,0.06) 0%, transparent 50%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(255,255,255,0.04); border-radius: 28px; margin: 40px 0; }
+  .cta-section h2 { font-family: var(--f1); font-weight: 800; font-size: 48px; margin-bottom: 20px; background: linear-gradient(135deg, var(--t1) 0%, rgba(224,48,192,0.5) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .cta-section p { font-family: var(--f2); font-size: 16px; color: var(--t2); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+  /* Footer */
+  footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 0; margin-top: 60px; background: linear-gradient(180deg, transparent 0%, rgba(224,48,192,0.03) 100%); }
+  .footer-content { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 32px; }
+  .footer-col h4 { font-family: var(--f1); font-weight: 600; font-size: 12px; color: var(--t1); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .footer-col a { display: block; font-family: var(--f2); font-size: 12px; color: var(--t2); text-decoration: none; margin-bottom: 8px; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--t1); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-family: var(--f3); font-size: 11px; color: var(--t3); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 0; }
+    .hero-right { height: 400px; }
+    .hero-left h1 { font-size: 44px; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-content { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    nav { flex-direction: column; gap: 16px; padding: 16px; }
+    .nav-links { flex-direction: column; gap: 12px; }
+    .container { padding: 0 16px; }
+    .hero-left h1 { font-size: 32px; }
+    .hero-ctas { flex-direction: column; }
+    .cta-primary, .cta-ghost { width: 100%; }
+    .features-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; }
+    .hero-card { position: relative; top: auto !important; right: auto !important; margin: 16px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- Navigation -->
+<header>
+  <nav>
+    <div class="logo">✦ FLINT</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button class="nav-cta">Sign In</button>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<div class="container">
+  <div class="hero">
+    <div class="hero-ambience">
+      <div class="orb-circle orb-circle1"></div>
+      <div class="orb-circle orb-circle2"></div>
+      <div class="orb-circle orb-circle3"></div>
+      <div class="orb-circle orb-circle4"></div>
+    </div>
+    <div class="hero-left">
+      <h1>Find your <span class="hl">campus crush</span></h1>
+      <p>Real people, real campus, real connection. FLINT is the dating app made for college students—swipe through your campus, match with people in your classes, and discover your perfect study buddy... or more.</p>
+      <div class="hero-ctas">
+        <button class="cta-primary">Download Now →</button>
+        <button class="cta-ghost">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- Card 1: High Match -->
+      <div class="hero-card" style="top: 30px; right: 60px; z-index: 4; animation: float 6s ease-in-out infinite;">
+        <div class="card-head">94% Match</div>
+        <div class="card-stat" style="font-size: 28px;">Priya, 20</div>
+        <div class="card-label">ECE · Same Batch · VIT</div>
+        <div style="margin-top: 12px;">
+          <span class="pill pill-spark">PHOTOGRAPHY CLUB</span>
+          <span class="pill pill-vio">4 MUTUALS</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Mid Match -->
+      <div class="hero-card" style="top: 180px; right: 140px; z-index: 3; opacity: 0.85; animation: float 7s ease-in-out infinite 0.5s;">
+        <div class="card-head">76% Match</div>
+        <div class="card-stat" style="font-size: 28px;">Sarah, 21</div>
+        <div class="card-label">CSE · 2nd Yr · BITS</div>
+        <div style="margin-top: 12px;">
+          <span class="pill pill-rose">CHESS CLUB</span>
+          <span class="pill pill-cyan">2 MUTUALS</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Stats Card -->
+      <div class="hero-card" style="top: 320px; right: 30px; z-index: 2; opacity: 0.75; animation: float 8s ease-in-out infinite 1s;">
+        <div class="card-head">Your Activity</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px;">
+          <div>
+            <div class="card-stat" style="font-size: 24px;">847</div>
+            <div class="card-label">Profiles Seen</div>
+          </div>
+          <div>
+            <div class="card-stat" style="font-size: 24px;">23</div>
+            <div class="card-label">Matches</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Another Match -->
+      <div class="hero-card" style="top: 100px; right: 280px; z-index: 1; opacity: 0.7; animation: float 5.5s ease-in-out infinite 1.5s;">
+        <div class="card-head">88% Match</div>
+        <div class="card-stat" style="font-size: 28px;">Aisha, 19</div>
+        <div class="card-label">BBA · 1st Yr · DU</div>
+        <div style="margin-top: 12px;">
+          <span class="pill pill-spark">DEBATE SOCIETY</span>
+          <span class="pill pill-rose">3 MUTUALS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="container">
+  <div class="features">
+    <div class="section-head">01 · Why FLINT?</div>
+    <h2 class="section-title">Your campus, your vibe, your people.</h2>
+    <p class="section-desc">Built by students, for students. FLINT understands what campus dating looks like—from shared classes to mutual friends to that coffee shop you both frequent.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <div class="feature-name">Campus-First Matching</div>
+        <div class="feature-desc">Match with people from your college. Same batch, same classes, same late-night pizza runs.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <div class="feature-name">Mutual Friends</div>
+        <div class="feature-desc">See mutual connections before you match. No catfishes, just real people from your network.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎲</div>
+        <div class="feature-name">Game Modes</div>
+        <div class="feature-desc">Break the ice with Dare Roulette or Would You Rather. Dating shouldn't be awkward.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-name">Compatibility Score</div>
+        <div class="feature-desc">Smart matching based on interests, habits, and shared campus activities. See your %.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-name">Verified Student Only</div>
+        <div class="feature-desc">College email verification keeps FLINT safe and authentic. Your campus, your people.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div class="feature-name">Smart Messaging</div>
+        <div class="feature-desc">Built-in conversation starters and icebreaker suggestions. So you'll never run out of things to say.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Section -->
+<div class="container">
+  <div class="stats">
+    <div class="section-head">02 · By the Numbers</div>
+    <h2 class="section-title">Join thousands of students finding real connections.</h2>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-text">Active Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">200+</div>
+        <div class="stat-text">Colleges Supported</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.8★</div>
+        <div class="stat-text">App Store Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15K+</div>
+        <div class="stat-text">Matches This Week</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container">
+  <div class="testimonials">
+    <div class="section-head">03 · Stories</div>
+    <h2 class="section-title">Real people, real matches.</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-text">"Met my girlfriend on FLINT during semester break. We were in the same CS lab but never talked. Best accidental match ever."</div>
+        <div class="testimonial-author">
+          <div class="avatar">AS</div>
+          <div class="author-info">
+            <div class="author-name">Aarav Sharma</div>
+            <div class="author-meta">CSE 3rd Yr · VIT Vellore</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-text">"The mutual friends feature helped me feel safe and comfortable. I found someone who actually gets my campus life and weird study habits."</div>
+        <div class="testimonial-author">
+          <div class="avatar">PJ</div>
+          <div class="author-info">
+            <div class="author-name">Priya Joshi</div>
+            <div class="author-meta">ECE 2nd Yr · BITS Pilani</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-text">"Finally a dating app made for students. No random matches from across the country. Everyone I see is actually on campus with me."</div>
+        <div class="testimonial-author">
+          <div class="avatar">NK</div>
+          <div class="author-info">
+            <div class="author-name">Neha Kapoor</div>
+            <div class="author-meta">BBA 1st Yr · Delhi University</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container">
+  <div class="cta-section">
+    <h2>Ready to find your match?</h2>
+    <p>Join thousands of students already connecting on FLINT. Download the app and start swiping through your campus today.</p>
+    <button class="cta-primary" style="font-size: 16px; padding: 16px 44px;">Download FLINT Now →</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Download</a>
+        <a href="#">Security</a>
+        <a href="#">Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Contact</a>
+        <a href="#">Report Issue</a>
+        <a href="#">Community</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Conduct</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 FLINT. All rights reserved.</div>
+      <div style="display: flex; gap: 20px;">
+        <a href="#" style="color: var(--t2); text-decoration: none;">Twitter</a>
+        <a href="#" style="color: var(--t2); text-decoration: none;">Instagram</a>
+        <a href="#" style="color: var(--t2); text-decoration: none;">Discord</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

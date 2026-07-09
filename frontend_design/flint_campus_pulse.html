@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLINT · Campus Pulse</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --void:#07070f;--s1:#0c0b18;--s2:#111026;--card:#131226;--card2:#181730;--card3:#1e1d38;
+  --border:rgba(255,255,255,0.06);--bmd:rgba(255,255,255,0.11);--bhi:rgba(255,255,255,0.18);
+  --t1:#f0eeff;--t2:#9896b8;--t3:#4a4870;
+  --spark:#e030c0;--spd:rgba(224,48,192,0.10);--spg:rgba(224,48,192,0.18);
+  --vio:#8b5cf6;--vid:rgba(139,92,246,0.10);
+  --rose:#ff6b9d;--rod:rgba(255,107,157,0.10);
+  --sky:#38bdf8;--skd:rgba(56,189,248,0.09);
+  --amber:#f59e0b;--amd:rgba(245,158,11,0.10);
+  --green:#22c55e;--gnd:rgba(34,197,94,0.10);
+  --teal:#2dd4bf;
+  --f1:'Plus Jakarta Sans',sans-serif;--f2:'DM Sans',sans-serif;--f3:'DM Mono',monospace;
+}
+html,body{min-height:100%;background:var(--void);color:var(--t1);font-family:var(--f2);}
+
+/* ─── UTILITIES ─── */
+.pill{display:inline-flex;align-items:center;font-family:var(--f3);font-size:9px;padding:3px 9px;border-radius:100px;letter-spacing:.07em;white-space:nowrap;}
+.p-sp{background:var(--spd);border:1px solid rgba(224,48,192,0.25);color:var(--spark);}
+.p-vi{background:var(--vid);border:1px solid rgba(139,92,246,0.25);color:var(--vio);}
+.p-ro{background:var(--rod);border:1px solid rgba(255,107,157,0.25);color:var(--rose);}
+.p-sk{background:var(--skd);border:1px solid rgba(56,189,248,0.22);color:var(--sky);}
+.p-am{background:var(--amd);border:1px solid rgba(245,158,11,0.22);color:var(--amber);}
+.p-gn{background:var(--gnd);border:1px solid rgba(34,197,94,0.22);color:var(--green);}
+.p-te{background:rgba(45,212,191,0.10);border:1px solid rgba(45,212,191,0.22);color:var(--teal);}
+.ey{font-family:var(--f3);font-size:9px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.ey::before{content:'';width:13px;height:1px;flex-shrink:0;}
+.ey-sp{color:var(--spark);}.ey-sp::before{background:var(--spark);}
+.ey-vi{color:var(--vio);}.ey-vi::before{background:var(--vio);}
+.ey-am{color:var(--amber);}.ey-am::before{background:var(--amber);}
+.ey-sk{color:var(--sky);}.ey-sk::before{background:var(--sky);}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.09),transparent);}
+.inp{background:var(--s2);border:1px solid var(--border);color:var(--t1);font-family:var(--f2);font-size:13px;padding:11px 14px;border-radius:10px;outline:none;transition:border-color .2s;width:100%;}
+.inp:focus{border-color:rgba(224,48,192,0.4);}
+.inp::placeholder{color:var(--t3);}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:18px;position:relative;overflow:hidden;transition:border-color .2s;}
+.post-card:hover{border-color:var(--bmd);}
+.post-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.09),transparent);}
+.reaction-btn{background:var(--s2);border:1px solid var(--border);border-radius:100px;padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:var(--f2);font-size:12px;transition:all .15s;}
+.reaction-btn:hover{border-color:var(--bmd);background:var(--card2);}
+.reaction-btn.active{background:var(--spd);border-color:rgba(224,48,192,0.3);}
+.confession-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--border);transition:border-color .2s;}
+.confession-card:hover{border-color:var(--bmd);}
+.confession-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);}
+.tab{font-family:var(--f3);font-size:9px;padding:7px 15px;border-radius:100px;border:1px solid var(--border);color:var(--t3);cursor:pointer;letter-spacing:.07em;transition:all .15s;white-space:nowrap;}
+.tab.on{background:var(--spd);border-color:rgba(224,48,192,0.3);color:var(--spark);}
+.trending-tag{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;transition:all .15s;}
+.trending-tag:hover{border-color:var(--bmd);}
+.comment-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.comment-row:last-child{border-bottom:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.blink{animation:blink 1.8s ease-in-out infinite;}
+.float{animation:float 3s ease-in-out infinite;}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr!important;}.right-col{display:none!important;}}
+@media(max-width:600px){.compose-row{flex-direction:column!important;}}
+</style>
+</head>
+<body>
+
+<!-- ═══ STICKY NAV ═══ -->
+<nav style="position:sticky;top:0;z-index:50;background:rgba(7,7,15,0.95);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between;">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div style="font-family:var(--f1);font-weight:800;font-size:18px;letter-spacing:-.04em;flex-shrink:0;">FL<span style="color:var(--spark);">INT</span></div>
+    <div style="width:1px;height:18px;background:var(--border);"></div>
+    <div style="font-family:var(--f1);font-weight:700;font-size:15px;color:var(--t1);">Campus Pulse</div>
+  </div>
+  <div style="flex:1;max-width:340px;position:relative;">
+    <svg style="position:absolute;left:11px;top:50%;transform:translateY(-50%);" width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="var(--t3)" stroke-width="1.4"/><path d="M11 11l3 3" stroke="var(--t3)" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <input type="text" placeholder="Search posts, confessions, tags..." style="width:100%;background:var(--s2);border:1px solid var(--border);color:var(--t1);font-family:var(--f2);font-size:12px;padding:8px 14px 8px 30px;border-radius:100px;outline:none;" onfocus="this.style.borderColor='rgba(224,48,192,0.4)'" onblur="this.style.borderColor='var(--border)'">
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <div style="position:relative;cursor:pointer;">
+      <div style="width:34px;height:34px;background:var(--s2);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M10 2a6 6 0 0 0-6 6c0 6-2.5 7.5-2.5 7.5h17S16 14 16 8a6 6 0 0 0-6-6zM8.5 17a1.5 1.5 0 0 0 3 0" stroke="var(--t2)" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div style="position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-radius:50%;background:var(--spark);border:1.5px solid var(--void);"></div>
+    </div>
+    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;cursor:pointer;">YO</div>
+  </div>
+</nav>
+
+<!-- ═══ FEED TABS ═══ -->
+<div style="background:var(--s1);border-bottom:1px solid var(--border);padding:10px 20px;overflow-x:auto;">
+  <div style="display:flex;gap:7px;min-width:max-content;" id="feedTabs">
+    <div class="tab on" onclick="switchTab(this)">🔥 All</div>
+    <div class="tab" onclick="switchTab(this)">💬 Discussions</div>
+    <div class="tab" onclick="switchTab(this)">🕵️ Confessions</div>
+    <div class="tab" onclick="switchTab(this)">📸 Moments</div>
+    <div class="tab" onclick="switchTab(this)">🗳️ Polls</div>
+    <div class="tab" onclick="switchTab(this)">📢 Announcements</div>
+    <div class="tab" onclick="switchTab(this)">😂 Memes</div>
+  </div>
+</div>
+
+<div style="max-width:1160px;margin:0 auto;padding:20px 18px 60px;">
+<div class="main-grid" style="display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start;">
+
+<!-- ═══ LEFT: MAIN FEED ═══ -->
+<div style="display:flex;flex-direction:column;gap:14px;">
+
+  <!-- COMPOSE BOX -->
+  <div class="card" style="padding:16px;">
+    <div class="compose-row" style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;">
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;flex-shrink:0;">YO</div>
+      <textarea id="composeBox" class="inp" rows="2" placeholder="What's happening on campus? Rant, share, confess..." style="resize:none;line-height:1.65;font-size:13px;" oninput="updateCompose()"></textarea>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button onclick="setPostMode('post')" id="btn-post" style="background:var(--spd);border:1px solid rgba(224,48,192,0.25);color:var(--spark);font-family:var(--f3);font-size:8px;padding:5px 11px;border-radius:100px;cursor:pointer;letter-spacing:.07em;">📝 POST</button>
+        <button onclick="setPostMode('confess')" id="btn-confess" style="background:var(--s2);border:1px solid var(--border);color:var(--t3);font-family:var(--f3);font-size:8px;padding:5px 11px;border-radius:100px;cursor:pointer;letter-spacing:.07em;">🕵️ CONFESS</button>
+        <button onclick="setPostMode('poll')" id="btn-poll" style="background:var(--s2);border:1px solid var(--border);color:var(--t3);font-family:var(--f3);font-size:8px;padding:5px 11px;border-radius:100px;cursor:pointer;letter-spacing:.07em;">🗳️ POLL</button>
+        <button onclick="setPostMode('photo')" id="btn-photo" style="background:var(--s2);border:1px solid var(--border);color:var(--t3);font-family:var(--f3);font-size:8px;padding:5px 11px;border-radius:100px;cursor:pointer;letter-spacing:.07em;">📸 PHOTO</button>
+      </div>
+      <button onclick="submitPost()" style="background:var(--spark);color:#fff;font-family:var(--f1);font-weight:700;font-size:12px;padding:8px 20px;border-radius:100px;border:none;cursor:pointer;">Post</button>
+    </div>
+    <!-- Confession mode panel -->
+    <div id="confessPanel" style="display:none;margin-top:12px;padding:12px 14px;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(56,189,248,0.06));border:1px solid rgba(139,92,246,0.2);border-radius:12px;">
+      <div style="font-family:var(--f3);font-size:9px;color:var(--vio);letter-spacing:.1em;margin-bottom:8px;">🕵️ CONFESSION MODE</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="radio" name="confessType" value="anon" checked style="accent-color:var(--vio);">
+            <span style="font-family:var(--f2);font-size:12px;color:var(--t2);">Anonymous</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="radio" name="confessType" value="named" style="accent-color:var(--vio);">
+            <span style="font-family:var(--f2);font-size:12px;color:var(--t2);">Show my name</span>
+          </label>
+        </div>
+        <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t3);line-height:1.6;">Anonymous posts are reviewed before going live. No hate, no targeting specific people — just raw honest campus feels.</div>
+      </div>
+    </div>
+    <!-- Poll mode panel -->
+    <div id="pollPanel" style="display:none;margin-top:12px;padding:12px 14px;background:var(--s2);border:1px solid var(--border);border-radius:12px;">
+      <div style="font-family:var(--f3);font-size:9px;color:var(--amber);letter-spacing:.1em;margin-bottom:8px;">POLL OPTIONS</div>
+      <div style="display:flex;flex-direction:column;gap:6px;" id="pollOptions">
+        <input class="inp" type="text" placeholder="Option A..." style="font-size:12px;padding:8px 12px;">
+        <input class="inp" type="text" placeholder="Option B..." style="font-size:12px;padding:8px 12px;">
+      </div>
+      <button onclick="addPollOption()" style="margin-top:6px;background:transparent;border:1px dashed var(--border);color:var(--t3);font-family:var(--f3);font-size:8px;padding:5px 12px;border-radius:100px;cursor:pointer;letter-spacing:.06em;">+ ADD OPTION</button>
+    </div>
+  </div>
+
+  <!-- ═══ FEATURED CONFESSION BANNER ═══ -->
+  <div class="confession-card" style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(224,48,192,0.08));">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--vio),var(--spark));"></div>
+    <div style="padding:18px 20px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--vid);border:1px solid rgba(139,92,246,0.25);display:flex;align-items:center;justify-content:center;font-size:16px;">🕵️</div>
+        <div>
+          <div style="font-family:var(--f1);font-weight:600;font-size:13px;color:var(--t1);">Anonymous · USICT</div>
+          <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">confession #2847 · 4h ago</div>
+        </div>
+        <span class="pill p-vi" style="margin-left:auto;">🔥 TRENDING</span>
+      </div>
+      <p style="font-family:var(--f2);font-size:14px;font-weight:400;color:var(--t1);line-height:1.8;margin-bottom:14px;">There's someone in my Networks lab who always arrives exactly 3 minutes late, smells like coffee and old books, and laughs quietly at their own notes. I've been sitting two rows behind them for the entire semester and I haven't said a single word. I don't even know their name. But I think about that laugh more than I should. This is me admitting that FLINT probably has their profile and I'm too scared to look.</p>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <span class="pill p-vi">#Networks</span>
+        <span class="pill p-sp">#CrushAlert</span>
+        <span class="pill p-am">#LabLife</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="reactFeatured">
+          <button class="reaction-btn active" onclick="react(this)"><span style="font-size:14px;">🥺</span><span style="color:var(--spark);font-weight:600;">2.4k</span></button>
+          <button class="reaction-btn" onclick="react(this)"><span style="font-size:14px;">😭</span><span style="color:var(--t2);">847</span></button>
+          <button class="reaction-btn" onclick="react(this)"><span style="font-size:14px;">😂</span><span style="color:var(--t2);">312</span></button>
+          <button class="reaction-btn" onclick="react(this)"><span style="font-size:14px;">🔥</span><span style="color:var(--t2);">621</span></button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button onclick="toggleComments('fc1')" style="background:transparent;border:none;color:var(--t3);font-family:var(--f3);font-size:9px;cursor:pointer;letter-spacing:.06em;display:flex;align-items:center;gap:4px;">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 2h12v9H9l-4 3V11H2z" stroke="var(--t3)" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            234 COMMENTS
+          </button>
+          <button style="background:transparent;border:none;color:var(--t3);font-family:var(--f3);font-size:9px;cursor:pointer;letter-spacing:.06em;display:flex;align-items:center;gap:4px;">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M13 5l-5-3-5 3v6l5 3 5-3z" stroke="var(--t3)" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            SHARE
+          </button>
+        </div>
+      </div>
+      <!-- COMMENT SECTION -->
+      <div id="fc1" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="display:flex;flex-direction:column;gap:0;" id="fc1-comments">
+          <div class="comment-row"><div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--spark));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:9px;flex-shrink:0;">🕵️</div><div style="flex:1;"><div style="font-family:var(--f2);font-size:11px;font-weight:500;color:var(--t2);margin-bottom:2px;">Anon</div><div style="font-family:var(--f2);font-size:12px;color:var(--t1);line-height:1.55;">bro just open FLINT and search ECE. you have the power. USE IT.</div></div></div>
+          <div class="comment-row"><div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--sky));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:9px;flex-shrink:0;">AK</div><div style="flex:1;"><div style="font-family:var(--f2);font-size:11px;font-weight:500;color:var(--t1);margin-bottom:2px;">Ananya K.</div><div style="font-family:var(--f2);font-size:12px;color:var(--t1);line-height:1.55;">if they also posted a confession about someone in networks lab who sits behind them i'm going to combust</div></div></div>
+          <div class="comment-row"><div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:9px;flex-shrink:0;">🕵️</div><div style="flex:1;"><div style="font-family:var(--f2);font-size:11px;font-weight:500;color:var(--t2);margin-bottom:2px;">Anon</div><div style="font-family:var(--f2);font-size:12px;color:var(--t1);line-height:1.55;">the fact that 2.4k people said 🥺 means literally all of us are in the same exact situation what is happening at this campus</div></div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <input class="inp" type="text" placeholder="Add a comment..." style="font-size:11px;padding:8px 12px;" onkeypress="if(event.key==='Enter')addComment('fc1',this)">
+          <button onclick="addComment('fc1',this.previousElementSibling)" style="background:var(--spark);color:#fff;font-family:var(--f1);font-weight:700;font-size:11px;padding:8px 14px;border-radius:10px;border:none;cursor:pointer;">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CONFESSION WALL MINI HEADER ═══ -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px;">
+    <div class="ey ey-vi">Confession wall</div>
+    <button onclick="openConfessModal()" style="background:var(--vid);border:1px solid rgba(139,92,246,0.25);color:var(--vio);font-family:var(--f3);font-size:9px;padding:6px 14px;border-radius:100px;cursor:pointer;letter-spacing:.07em;">+ CONFESS</button>
+  </div>
+
+  <!-- ═══ CONFESSIONS GRID ═══ -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="confessionGrid"></div>
+
+  <!-- ═══ DIVIDER ═══ -->
+  <div style="display:flex;align-items:center;gap:12px;padding:4px 0;">
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+    <span class="ey ey-sp" style="font-size:8px;">Discussions & moments</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+  </div>
+
+  <!-- ═══ POSTS FEED ═══ -->
+  <div style="display:flex;flex-direction:column;gap:12px;" id="postsFeed"></div>
+
+  <!-- ═══ LOAD MORE ═══ -->
+  <div style="text-align:center;padding:16px 0;">
+    <button onclick="loadMore(this)" style="background:var(--s2);border:1px solid var(--border);color:var(--t2);font-family:var(--f3);font-size:9px;padding:10px 24px;border-radius:100px;cursor:pointer;letter-spacing:.08em;">LOAD MORE POSTS</button>
+  </div>
+
+</div>
+
+<!-- ═══ RIGHT RAIL ═══ -->
+<div class="right-col" style="display:flex;flex-direction:column;gap:14px;position:sticky;top:72px;">
+
+  <!-- PULSE LIVE -->
+  <div class="card" style="padding:15px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div class="ey ey-sp">Pulse live</div>
+      <div style="display:flex;align-items:center;gap:4px;"><div style="width:5px;height:5px;border-radius:50%;background:var(--green);" class="blink"></div><span style="font-family:var(--f3);font-size:8px;color:var(--green);">LIVE</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;">
+      <div style="background:var(--s2);border-radius:9px;padding:9px;text-align:center;border:1px solid var(--border);">
+        <div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--spark);">2.4k</div>
+        <div style="font-family:var(--f3);font-size:7px;color:var(--t3);">READING NOW</div>
+      </div>
+      <div style="background:var(--s2);border-radius:9px;padding:9px;text-align:center;border:1px solid var(--border);">
+        <div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--vio);">47</div>
+        <div style="font-family:var(--f3);font-size:7px;color:var(--t3);">POSTED TODAY</div>
+      </div>
+    </div>
+    <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;margin-bottom:8px;">MOST REACTED TONIGHT</div>
+    <div style="display:flex;flex-direction:column;gap:6px;" id="topReacted"></div>
+  </div>
+
+  <!-- TRENDING TAGS -->
+  <div class="card" style="padding:15px;">
+    <div class="ey ey-am" style="margin-bottom:11px;">Trending on campus</div>
+    <div style="display:flex;flex-direction:column;gap:6px;" id="trendingList"></div>
+  </div>
+
+  <!-- CONFESSION STATS -->
+  <div class="card" style="padding:15px;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(224,48,192,0.06));">
+    <div class="ey ey-vi" style="margin-bottom:10px;">Confession stats</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div style="text-align:center;"><div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--vio);">2,847</div><div style="font-family:var(--f3);font-size:7px;color:var(--t3);">TOTAL</div></div>
+      <div style="text-align:center;"><div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--spark);">312</div><div style="font-family:var(--f3);font-size:7px;color:var(--t3);">THIS WEEK</div></div>
+    </div>
+    <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;margin-bottom:7px;">TOP CONFESSION TAGS</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;" id="confTags"></div>
+  </div>
+
+  <!-- ACTIVE DISCUSSION -->
+  <div class="card" style="padding:15px;">
+    <div class="ey ey-sk" style="margin-bottom:11px;">Hot discussion</div>
+    <div style="background:var(--s2);border-radius:10px;padding:11px;border:1px solid var(--border);margin-bottom:10px;">
+      <div style="font-family:var(--f2);font-size:12px;font-weight:500;color:var(--t1);line-height:1.5;margin-bottom:5px;">"Should the library close at 10pm? Genuinely criminal for finals week."</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span style="font-family:var(--f3);font-size:8px;color:var(--sky);">89 COMMENTS</span>
+        <span style="font-family:var(--f3);font-size:8px;color:var(--t3);">·</span>
+        <span style="font-family:var(--f3);font-size:8px;color:var(--t3);">23m ago</span>
+      </div>
+    </div>
+    <button onclick="toast('Opening discussion...')" style="width:100%;background:var(--skd);border:1px solid rgba(56,189,248,0.22);color:var(--sky);font-family:var(--f3);font-size:8px;padding:7px;border-radius:8px;cursor:pointer;letter-spacing:.07em;">JOIN DISCUSSION →</button>
+  </div>
+
+  <!-- POST ANONYMOUSLY CTA -->
+  <div style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(224,48,192,0.08));border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:14px;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.3),transparent);"></div>
+    <div style="font-size:24px;margin-bottom:8px;" class="float">🕵️</div>
+    <div style="font-family:var(--f1);font-weight:700;font-size:13px;color:var(--t1);margin-bottom:4px;">Got something to confess?</div>
+    <p style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);line-height:1.65;margin-bottom:10px;">Anonymous. Moderated. Safe. Your campus is already talking — you might as well join in.</p>
+    <button onclick="openConfessModal()" style="width:100%;background:var(--vio);color:#fff;font-family:var(--f1);font-weight:700;font-size:12px;padding:10px;border-radius:10px;border:none;cursor:pointer;">Confess anonymously →</button>
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- ═══ CONFESS MODAL OVERLAY ═══ -->
+<div id="confessModal" style="display:none;position:fixed;inset:0;background:rgba(7,7,15,0.88);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--card2);border:1px solid rgba(139,92,246,0.25);border-radius:22px;padding:24px;max-width:480px;width:100%;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--vio),var(--spark));"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div>
+        <div style="font-family:var(--f1);font-weight:800;font-size:18px;color:var(--t1);">Drop a confession</div>
+        <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.07em;margin-top:2px;">ipu VELLORE · CAMPUS PULSE</div>
+      </div>
+      <button onclick="closeConfessModal()" style="background:var(--s2);border:1px solid var(--border);color:var(--t2);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;">✕</button>
+    </div>
+    <textarea id="confessText" class="inp" rows="5" placeholder="Be honest. No one will know it was you (unless you want them to)..." style="resize:none;line-height:1.7;font-size:13px;margin-bottom:12px;"></textarea>
+    <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.08em;margin-bottom:8px;">WHO'S CONFESSING?</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <label id="lblAnon" onclick="selectIdentity('anon')" style="flex:1;background:rgba(139,92,246,0.12);border:1.5px solid rgba(139,92,246,0.4);border-radius:12px;padding:12px;cursor:pointer;text-align:center;transition:all .15s;">
+        <div style="font-size:20px;margin-bottom:4px;">🕵️</div>
+        <div style="font-family:var(--f1);font-weight:600;font-size:12px;color:var(--vio);">Anonymous</div>
+        <div style="font-family:var(--f2);font-size:10px;font-weight:300;color:var(--t3);margin-top:2px;">No one sees your name</div>
+      </label>
+      <label id="lblNamed" onclick="selectIdentity('named')" style="flex:1;background:var(--s2);border:1.5px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;text-align:center;transition:all .15s;">
+        <div style="font-size:20px;margin-bottom:4px;">😎</div>
+        <div style="font-family:var(--f1);font-weight:600;font-size:12px;color:var(--t1);">Named</div>
+        <div style="font-family:var(--f2);font-size:10px;font-weight:300;color:var(--t3);margin-top:2px;">Own your truth</div>
+      </label>
+    </div>
+    <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:.08em;margin-bottom:8px;">ADD TAGS (OPTIONAL)</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;" id="modalTagGrid"></div>
+    <div style="background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.15);border-radius:10px;padding:10px;margin-bottom:14px;">
+      <div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t3);line-height:1.6;">Confessions are reviewed within 15 minutes. Posts targeting specific people, hate speech, or personal info will be rejected. Everything else — go off.</div>
+    </div>
+    <button onclick="submitConfession()" style="width:100%;background:var(--vio);color:#fff;font-family:var(--f1);font-weight:700;font-size:14px;padding:13px;border-radius:100px;border:none;cursor:pointer;">Submit confession →</button>
+  </div>
+</div>
+<div id="confessModalBg" onclick="closeConfessModal()" style="display:none;position:fixed;inset:0;z-index:199;"></div>
+
+<!-- ═══ TOAST ═══ -->
+<div id="toastEl" style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--bmd);border-radius:100px;padding:9px 20px;font-family:var(--f3);font-size:10px;color:var(--t1);letter-spacing:.07em;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:999;"></div>
+
+<script>
+/* ═══════════════ DATA ═══════════════ */
+var confessions = [
+  {id:'c1', text:"I've been using the VIP parking spot near AB-2 for 3 weeks. There is no VIP parking spot. I just put a cone there.", anon:true, tag:'#CampusCrime', color:'var(--amber)', emoji:'😂', reactions:{fire:421,skull:89,rofl:1.2,heart:34}, time:'1h ago'},
+  {id:'c2', text:"I cried in the washroom on the 3rd floor of the library during placements season. The aunty who cleans there didn't say anything, she just quietly kept some tissue near the sink. I still think about her.", anon:true, tag:'#Placements', color:'var(--rose)', emoji:'🥺', reactions:{fire:892,skull:23,rofl:0,heart:567}, time:'3h ago'},
+  {id:'c3', text:"I once presented the exact same assignment in two different electives with different professors. Both gave me an A. I feel nothing.", anon:false, who:'Rohan M.', tag:'#AcademicChaos', color:'var(--vio)', emoji:'😈', reactions:{fire:634,skull:312,rofl:890,heart:45}, time:'5h ago'},
+  {id:'c4', text:"The only reason I go to the library is because the person I like studies there. I have not opened a book once. I'm an ECE student. I'm failing.", anon:true, tag:'#CrushAlert', color:'var(--spark)', emoji:'💀', reactions:{fire:1800,skull:203,rofl:445,heart:923}, time:'6h ago'},
+  {id:'c5', text:"I told my parents I have morning labs so I can sleep in. My earliest class is 12pm. I've been doing this for two semesters.", anon:true, tag:'#Hostel Life', color:'var(--sky)', emoji:'😴', reactions:{fire:742,skull:89,rofl:2100,heart:56}, time:'8h ago'},
+  {id:'c6', text:"I volunteer at the photography club not because I like photography. I'm just bad at saying no and now I'm the treasurer. Send help.", anon:true, tag:'#CampusSocieties', color:'var(--teal)', emoji:'😭', reactions:{fire:389,skull:44,rofl:567,heart:123}, time:'12h ago'},
+];
+
+var posts = [
+  {id:'p1', type:'discussion', author:'Priya S.', dept:'ECE · 2nd yr', avatar:{init:'PS',g1:'var(--spark)',g2:'var(--vio)'}, text:"okay but can we talk about how the mess suddenly started serving good food exactly when the semester end review was coming up. EXACTLY when.", time:'45m ago', tag:'#MessProblems', reactions:{fire:234,heart:89,skull:156}, comments:42, trending:true},
+  {id:'p2', type:'photo', author:'Ananya K.', dept:'CSE · 3rd yr', avatar:{init:'AK',g1:'var(--vio)',g2:'var(--rose)'}, text:"Golden hour from Block B terrace tonight was unreal. Nobody told me ipu had views like this.", time:'1h ago', tag:'#CampusVibes', reactions:{fire:567,heart:432,skull:12}, comments:28, hasPhoto:true, photoColor:'rgba(245,158,11,0.4)', trending:false},
+  {id:'p3', type:'poll', author:'Rohan M.', dept:'CSE · 3rd yr', avatar:{init:'RM',g1:'var(--vio)',g2:'var(--sky)'}, text:"Honest question: do you actually use the resources your professors upload on ipu Academia?", time:'2h ago', tag:'#StudentLife', reactions:{fire:123,heart:45,skull:78}, comments:67, pollOptions:['Never opened it in my life','Occasionally when desperate','Religiously, I\'m not like you guys'], pollVotes:[234,156,23], trending:true},
+  {id:'p4', type:'discussion', author:'Kavya P.', dept:'Mech · 1st yr', avatar:{init:'KP',g1:'var(--sky)',g2:'var(--vio)'}, text:"Someone in my batch studied 14 hours straight and then failed the exam. Someone else watched Netflix the whole day and got a 9. I have nothing to add. Just needed you all to know this happened.", time:'3h ago', tag:'#ExamSeason', reactions:{fire:891,heart:234,skull:445}, comments:89, trending:true},
+  {id:'p5', type:'meme', author:'Anonymous', dept:'ipu · Unknown dept', avatar:{init:'👻',g1:'var(--s2)',g2:'var(--card3)'}, text:"professors when they assign 5 assignments, 3 quizzes, and 2 presentations in the same week: 'time management is a skill you need to develop'", time:'4h ago', tag:'#AcademicChaos', reactions:{fire:1240,heart:345,skull:678}, comments:134, trending:true},
+];
+
+var trending = [
+  {tag:'#CrushAlert', count:'4.2k posts', delta:'+12%', color:'var(--spark)'},
+  {tag:'#ExamSeason', count:'1.8k posts', delta:'+34%', color:'var(--amber)'},
+  {tag:'#MessProblems', count:'987 posts', delta:'+8%', color:'var(--rose)'},
+  {tag:'#HostelLife', count:'756 posts', delta:'+5%', color:'var(--vio)'},
+  {tag:'#Placements', count:'634 posts', delta:'+21%', color:'var(--sky)'},
+  {tag:'#AcademicChaos', count:'521 posts', delta:'+15%', color:'var(--teal)'},
+];
+
+var emojiMap = {'fire':'🔥','skull':'💀','rofl':'😂','heart':'🥺'};
+var reactionEmojis = ['🥺','😭','😂','🔥','💀','😈','👀','🫂'];
+
+/* ═══════════════ RENDER ═══════════════ */
+window.addEventListener('load', function(){
+  buildConfessions();
+  buildPosts();
+  buildTrending();
+  buildTopReacted();
+  buildConfTags();
+  buildModalTags();
+});
+
+function buildConfessions(){
+  var grid = document.getElementById('confessionGrid');
+  confessions.forEach(function(c){
+    var d = document.createElement('div');
+    d.className = 'confession-card';
+    var bg = c.color.replace('var(--amber)','rgba(245,158,11,0.08)').replace('var(--rose)','rgba(255,107,157,0.08)').replace('var(--vio)','rgba(139,92,246,0.08)').replace('var(--spark)','rgba(224,48,192,0.08)').replace('var(--sky)','rgba(56,189,248,0.07)').replace('var(--teal)','rgba(45,212,191,0.07)');
+    var bc = c.color.replace('var(--amber)','rgba(245,158,11,0.25)').replace('var(--rose)','rgba(255,107,157,0.22)').replace('var(--vio)','rgba(139,92,246,0.22)').replace('var(--spark)','rgba(224,48,192,0.22)').replace('var(--sky)','rgba(56,189,248,0.2)').replace('var(--teal)','rgba(45,212,191,0.2)');
+    d.style.cssText = 'background:'+bg+';border-color:'+bc+';';
+    var totalR = Object.values(c.reactions).reduce(function(a,b){return a+(typeof b==='number'?b:0);},0);
+    var topEmoji = '🔥'; var topVal = 0;
+    Object.entries(c.reactions).forEach(function(e){if(e[1]>topVal){topVal=e[1];topEmoji=emojiMap[e[0]]||'🔥';}});
+    d.innerHTML = '<div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+c.color+';"></div>'
+      + '<div style="padding:14px;">'
+      + '<div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">'
+      + (c.anon ? '<div style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">🕵️</div><div><div style="font-family:var(--f1);font-weight:600;font-size:11px;color:var(--t2);">Anonymous</div><div style="font-family:var(--f3);font-size:7px;color:var(--t3);">'+c.time+'</div></div>'
+        : '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--vio),var(--sky));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:9px;flex-shrink:0;">'+c.who.split(' ').map(function(w){return w[0];}).join('')+'</div><div><div style="font-family:var(--f1);font-weight:600;font-size:11px;color:var(--t1);">'+c.who+'</div><div style="font-family:var(--f3);font-size:7px;color:var(--t3);">'+c.time+'</div></div>')
+      + '</div>'
+      + '<p style="font-family:var(--f2);font-size:12px;font-weight:300;color:var(--t1);line-height:1.7;margin-bottom:10px;">'+c.text+'</p>'
+      + '<span class="pill" style="font-size:7px;padding:2px 7px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--t2);margin-bottom:10px;">'+c.tag+'</span>'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;">'
+      + '<div style="display:flex;gap:4px;" id="cr-'+c.id+'"><button class="reaction-btn" onclick="react(this)" style="padding:4px 8px;font-size:11px;"><span style="font-size:13px;">'+topEmoji+'</span><span style="color:var(--t2);">'+(totalR>1000?(totalR/1000).toFixed(1)+'k':totalR)+'</span></button><button class="reaction-btn" onclick="expandReacts(this,\''+c.id+'\')" style="padding:4px 8px;font-size:11px;color:var(--t3);">+</button></div>'
+      + '<button onclick="toggleComments(\'cmt-'+c.id+'\')" style="background:transparent;border:none;color:var(--t3);font-family:var(--f3);font-size:8px;cursor:pointer;letter-spacing:.05em;">💬 '+(Math.floor(Math.random()*80)+10)+'</button>'
+      + '</div>'
+      + '<div id="cmt-'+c.id+'" style="display:none;margin-top:10px;border-top:1px solid rgba(255,255,255,0.05);padding-top:8px;">'
+      + '<div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t3);margin-bottom:6px;">Comments loading...</div>'
+      + '<input class="inp" type="text" placeholder="Reply..." style="font-size:11px;padding:7px 10px;" onkeypress="if(event.key===\'Enter\')toast(\'Comment added!\')"/>'
+      + '</div>'
+      + '</div>';
+    grid.appendChild(d);
+  });
+}
+
+function buildPosts(){
+  var feed = document.getElementById('postsFeed');
+  posts.forEach(function(p){
+    var d = document.createElement('div');
+    d.className = 'post-card';
+    var inner = '<div style="padding:16px;">'
+      + '<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">'
+      + '<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,'+p.avatar.g1+','+p.avatar.g2+');display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:11px;flex-shrink:0;">'+p.avatar.init+'</div>'
+      + '<div style="flex:1;">'
+      + '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">'
+      + '<span style="font-family:var(--f1);font-weight:600;font-size:13px;color:var(--t1);">'+p.author+'</span>'
+      + '<span style="font-family:var(--f3);font-size:8px;color:var(--t3);">'+p.dept+'</span>'
+      + (p.trending ? '<span class="pill p-am" style="font-size:7px;padding:2px 6px;">🔥 TRENDING</span>' : '')
+      + '<span style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-left:auto;">'+p.time+'</span>'
+      + '</div>'
+      + '</div></div>';
+
+    if(p.type==='poll'){
+      inner += '<p style="font-family:var(--f2);font-size:13px;color:var(--t1);line-height:1.7;margin-bottom:12px;">'+p.text+'</p>';
+      inner += '<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;" id="poll-'+p.id+'">';
+      p.pollOptions.forEach(function(opt,i){
+        var total = p.pollVotes.reduce(function(a,b){return a+b;},0);
+        var pct = Math.round((p.pollVotes[i]/total)*100);
+        inner += '<div onclick="votePoll(this,'+pct+')" style="background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .15s;" onmouseover="this.style.borderColor=\'var(--bmd)\'" onmouseout="this.style.borderColor=\'var(--border)\'">'
+          + '<div style="position:absolute;top:0;left:0;bottom:0;width:'+pct+'%;background:rgba(224,48,192,0.08);z-index:0;border-radius:10px;"></div>'
+          + '<div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;">'
+          + '<span style="font-family:var(--f2);font-size:12px;color:var(--t1);">'+opt+'</span>'
+          + '<span style="font-family:var(--f3);font-size:9px;color:var(--spark);">'+pct+'%</span>'
+          + '</div></div>';
+      });
+      inner += '</div><div style="font-family:var(--f3);font-size:8px;color:var(--t3);">'+(p.pollVotes.reduce(function(a,b){return a+b;},0))+' VOTES · CLOSES IN 23H</div>';
+    } else if(p.type==='photo' && p.hasPhoto){
+      inner += '<p style="font-family:var(--f2);font-size:13px;color:var(--t1);line-height:1.7;margin-bottom:10px;">'+p.text+'</p>';
+      inner += '<div style="height:180px;border-radius:12px;overflow:hidden;margin-bottom:12px;position:relative;"><canvas id="pc-'+p.id+'" style="width:100%;height:100%;display:block;"></canvas><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><div style="background:rgba(7,7,15,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:5px 10px;font-family:var(--f3);font-size:8px;color:rgba(255,255,255,0.6);letter-spacing:.06em;">PHOTO · TAP TO EXPAND</div></div></div>';
+    } else {
+      inner += '<p style="font-family:var(--f2);font-size:13px;color:var(--t1);line-height:1.75;margin-bottom:12px;">'+p.text+'</p>';
+    }
+
+    inner += '<span class="pill p-vi" style="font-size:8px;margin-bottom:12px;">'+p.tag+'</span>';
+    inner += '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">';
+    inner += '<div style="display:flex;gap:5px;" id="pr-'+p.id+'">';
+    [['🔥',p.reactions.fire],['🥺',p.reactions.heart],['💀',p.reactions.skull]].forEach(function(r){
+      inner += '<button class="reaction-btn" onclick="react(this)"><span style="font-size:13px;">'+r[0]+'</span><span style="color:var(--t2);">'+(r[1]>1000?(r[1]/1000).toFixed(1)+'k':r[1])+'</span></button>';
+    });
+    inner += '<button class="reaction-btn" onclick="openEmojiPicker(this)" style="color:var(--t3);">＋</button>';
+    inner += '</div>';
+    inner += '<button onclick="toggleComments(\'pcmt-'+p.id+'\')" style="background:transparent;border:none;color:var(--t3);font-family:var(--f3);font-size:9px;cursor:pointer;letter-spacing:.06em;display:flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2 2h12v9H9l-4 3V11H2z" stroke="var(--t3)" stroke-width="1.3" stroke-linejoin="round"/></svg> '+p.comments+'</button>';
+    inner += '</div>';
+
+    inner += '<div id="pcmt-'+p.id+'" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.04);">';
+    inner += '<div style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t3);margin-bottom:8px;">'+p.comments+' comments</div>';
+    inner += '<div style="display:flex;gap:7px;"><div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:9px;flex-shrink:0;">YO</div><div style="flex:1;display:flex;gap:6px;"><input class="inp" type="text" placeholder="Add your take..." style="flex:1;font-size:11px;padding:7px 11px;" onkeypress="if(event.key===\'Enter\'){addComment(\'pcmt-'+p.id+'\',this);}"><button onclick="addComment(\'pcmt-'+p.id+'\',this.previousElementSibling)" style="background:var(--spark);color:#fff;font-size:11px;padding:7px 12px;border-radius:9px;border:none;cursor:pointer;font-family:var(--f1);font-weight:700;">↑</button></div></div>';
+    inner += '</div></div>';
+
+    d.innerHTML = inner;
+    feed.appendChild(d);
+
+    if(p.type==='photo' && p.hasPhoto){
+      setTimeout(function(pid, pc){
+        var cv = document.getElementById('pc-'+pid);
+        if(!cv) return;
+        var dpr = window.devicePixelRatio||1;
+        cv.width = cv.offsetWidth*dpr; cv.height = 180*dpr;
+        var ctx = cv.getContext('2d'); ctx.scale(dpr,dpr);
+        var w = cv.offsetWidth;
+        var g = ctx.createLinearGradient(0,0,w,180);
+        g.addColorStop(0,'rgba(245,158,11,0.45)'); g.addColorStop(.5,'rgba(255,107,157,0.3)'); g.addColorStop(1,'rgba(139,92,246,0.35)');
+        ctx.fillStyle='#0f0e22'; ctx.fillRect(0,0,w,180);
+        ctx.fillStyle=g; ctx.fillRect(0,0,w,180);
+        ctx.fillStyle='rgba(255,200,0,0.12)'; ctx.beginPath(); ctx.arc(w*.4,40,60,0,Math.PI*2); ctx.fill();
+        for(var i=0;i<w;i+=5){var bh=Math.random()*80+20; ctx.fillStyle='rgba(255,255,255,0.04)'; ctx.fillRect(i,(180-bh)/2,3,bh);}
+      }, 100, p.id, p.photoColor);
+    }
+  });
+}
+
+function buildTrending(){
+  var tl = document.getElementById('trendingList');
+  trending.forEach(function(t,i){
+    var row = document.createElement('div');
+    row.className = 'trending-tag';
+    row.innerHTML = '<div style="display:flex;align-items:center;gap:8px;">'
+      + '<div style="font-family:var(--f3);font-size:9px;color:var(--t3);width:14px;">'+(i+1)+'</div>'
+      + '<div style="flex:1;">'
+      + '<div style="font-family:var(--f1);font-weight:600;font-size:12px;color:var(--t1);">'+t.tag+'</div>'
+      + '<div style="font-family:var(--f3);font-size:8px;color:var(--t3);">'+t.count+'</div>'
+      + '</div>'
+      + '<span style="font-family:var(--f3);font-size:8px;color:var(--green);">'+t.delta+'</span>'
+      + '</div>';
+    tl.appendChild(row);
+  });
+}
+
+function buildTopReacted(){
+  var tr = document.getElementById('topReacted');
+  var items = [{text:'I\'ve been using the fake VIP parking spot...', react:'😂', count:'1.2k'},{text:'I think about that laugh more than I should...', react:'🥺', count:'2.4k'},{text:'She watched Netflix all day and got a 9.', react:'💀', count:'891'}];
+  items.forEach(function(it){
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer;transition:background .15s;';
+    row.onmouseover = function(){this.style.background='var(--s2)';};
+    row.onmouseout = function(){this.style.background='transparent';};
+    row.innerHTML = '<span style="font-size:16px;flex-shrink:0;">'+it.react+'</span>'
+      + '<div style="flex:1;min-width:0;"><div style="font-family:var(--f2);font-size:11px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+it.text+'</div></div>'
+      + '<span style="font-family:var(--f3);font-size:9px;color:var(--spark);flex-shrink:0;">'+it.count+'</span>';
+    tr.appendChild(row);
+  });
+}
+
+function buildConfTags(){
+  var ct = document.getElementById('confTags');
+  ['#CrushAlert','#HostelLife','#LibraryCry','#AcademicChaos','#MessTales','#LateNightThoughts','#PlacementPanic'].forEach(function(t,i){
+    var sp = document.createElement('span');
+    sp.className = 'pill '+['p-sp','p-vi','p-ro','p-sk','p-am','p-vi','p-sp'][i];
+    sp.style.cssText='font-size:7px;padding:2px 7px;cursor:pointer;margin-bottom:2px;';
+    sp.textContent = t;
+    ct.appendChild(sp);
+  });
+}
+
+function buildModalTags(){
+  var mt = document.getElementById('modalTagGrid');
+  ['#CrushAlert','#HostelLife','#AcademicChaos','#LateNightThoughts','#MessProblems','#Placements','#ExamSeason','#CampusCrime'].forEach(function(t,i){
+    var sp = document.createElement('span');
+    sp.className='pill '+['p-sp','p-vi','p-ro','p-sk','p-am','p-vi','p-sp','p-te'][i];
+    sp.style.cssText='font-size:8px;cursor:pointer;transition:transform .15s;';
+    sp.textContent=t;
+    sp.onclick=function(){this.style.transform=this.style.transform?'':'scale(1.1)';};
+    mt.appendChild(sp);
+  });
+}
+
+/* ═══════════════ INTERACTIONS ═══════════════ */
+function switchTab(el){
+  document.querySelectorAll('#feedTabs .tab').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+  toast('Filtering: '+el.textContent.trim());
+}
+
+function react(btn){
+  btn.classList.toggle('active');
+  var num = btn.querySelector('span:last-child');
+  var cur = parseFloat(num.textContent);
+  if(btn.classList.contains('active')){
+    var n = cur>1000?(cur+0.1).toFixed(1)+'k':(Math.round(cur*1000)+1);
+    num.style.color='var(--spark)';
+  } else {
+    var n = cur>1000?(cur-0.1).toFixed(1)+'k':(Math.round(cur*1000)-1);
+    num.style.color='var(--t2)';
+  }
+  num.textContent = typeof n === 'number' ? n : n;
+}
+
+function expandReacts(btn, cid){
+  var existing = document.getElementById('epicker-'+cid);
+  if(existing){existing.remove();return;}
+  var picker = document.createElement('div');
+  picker.id = 'epicker-'+cid;
+  picker.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;padding:8px;background:var(--card3);border:1px solid var(--border);border-radius:10px;';
+  reactionEmojis.forEach(function(e){
+    var b = document.createElement('button');
+    b.style.cssText='background:transparent;border:none;font-size:18px;cursor:pointer;padding:3px;border-radius:6px;transition:transform .15s;';
+    b.textContent=e;
+    b.onmouseover=function(){this.style.transform='scale(1.2)';};
+    b.onmouseout=function(){this.style.transform='';};
+    b.onclick=function(){toast('Reaction added!');picker.remove();};
+    picker.appendChild(b);
+  });
+  btn.parentElement.after(picker);
+}
+
+function openEmojiPicker(btn){
+  var existing = btn.parentElement.querySelector('.emoji-picker');
+  if(existing){existing.remove();return;}
+  var picker = document.createElement('div');
+  picker.className='emoji-picker';
+  picker.style.cssText='display:flex;gap:4px;flex-wrap:wrap;padding:8px;background:var(--card3);border:1px solid var(--border);border-radius:10px;margin-top:6px;';
+  reactionEmojis.forEach(function(e){
+    var b=document.createElement('button');
+    b.style.cssText='background:transparent;border:none;font-size:18px;cursor:pointer;padding:3px;border-radius:6px;';
+    b.textContent=e;
+    b.onclick=function(){
+      var rb=document.createElement('button');
+      rb.className='reaction-btn active';
+      rb.innerHTML='<span style="font-size:13px;">'+e+'</span><span style="color:var(--spark);">1</span>';
+      rb.onclick=function(){react(rb);};
+      btn.parentElement.insertBefore(rb,btn);
+      picker.remove();
+    };
+    picker.appendChild(b);
+  });
+  btn.parentElement.after(picker);
+}
+
+function votePoll(el, pct){
+  var rows=el.parentElement.children;
+  for(var i=0;i<rows.length;i++){rows[i].style.borderColor='var(--border)';}
+  el.style.borderColor='rgba(224,48,192,0.4)';
+  el.style.background='rgba(224,48,192,0.08)';
+  toast('Vote recorded!');
+}
+
+function toggleComments(id){
+  var el=document.getElementById(id);
+  if(el) el.style.display=el.style.display==='none'?'block':'none';
+}
+
+function addComment(sectionId, inp){
+  if(!inp||!inp.value.trim()) return;
+  var box = document.getElementById(sectionId);
+  if(!box) return;
+  var row = document.createElement('div');
+  row.className='comment-row';
+  row.innerHTML='<div style="width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:9px;flex-shrink:0;">YO</div>'
+    +'<div style="flex:1;"><div style="font-family:var(--f2);font-size:11px;font-weight:500;color:var(--t1);margin-bottom:2px;">You</div><div style="font-family:var(--f2);font-size:12px;color:var(--t1);line-height:1.55;">'+inp.value+'</div></div>';
+  var commentsDiv = box.querySelector('#'+sectionId+'-comments');
+  if(commentsDiv) commentsDiv.appendChild(row);
+  else box.insertBefore(row, box.querySelector('input, .inp'));
+  inp.value='';
+}
+
+function setPostMode(mode){
+  ['post','confess','poll','photo'].forEach(function(m){
+    var btn=document.getElementById('btn-'+m);
+    if(btn){btn.style.background='var(--s2)';btn.style.borderColor='var(--border)';btn.style.color='var(--t3)';}
+  });
+  var active=document.getElementById('btn-'+mode);
+  if(active){active.style.background='var(--spd)';active.style.borderColor='rgba(224,48,192,0.25)';active.style.color='var(--spark)';}
+  document.getElementById('confessPanel').style.display=mode==='confess'?'block':'none';
+  document.getElementById('pollPanel').style.display=mode==='poll'?'block':'none';
+  if(mode==='confess') document.getElementById('composeBox').placeholder="Anonymous confession... be honest, be real.";
+  else if(mode==='poll') document.getElementById('composeBox').placeholder="Ask your campus a question...";
+  else if(mode==='photo') document.getElementById('composeBox').placeholder="Caption your photo...";
+  else document.getElementById('composeBox').placeholder="What's happening on campus? Rant, share, confess...";
+}
+
+function addPollOption(){
+  var opts=document.getElementById('pollOptions');
+  var count=opts.children.length;
+  var letters=['A','B','C','D','E'];
+  if(count>=4){toast('Maximum 4 options');return;}
+  var inp=document.createElement('input');
+  inp.className='inp';inp.type='text';inp.placeholder='Option '+letters[count]+'...';inp.style.cssText='font-size:12px;padding:8px 12px;';
+  opts.appendChild(inp);
+}
+
+function submitPost(){
+  var txt=document.getElementById('composeBox').value.trim();
+  if(!txt){document.getElementById('composeBox').focus();return;}
+  toast('Post published to Campus Pulse!');
+  document.getElementById('composeBox').value='';
+}
+
+var confessIdentity='anon';
+function selectIdentity(type){
+  confessIdentity=type;
+  document.getElementById('lblAnon').style.borderColor=type==='anon'?'rgba(139,92,246,0.4)':'var(--border)';
+  document.getElementById('lblAnon').style.background=type==='anon'?'rgba(139,92,246,0.12)':'var(--s2)';
+  document.getElementById('lblNamed').style.borderColor=type==='named'?'rgba(224,48,192,0.4)':'var(--border)';
+  document.getElementById('lblNamed').style.background=type==='named'?'rgba(224,48,192,0.08)':'var(--s2)';
+}
+
+function openConfessModal(){
+  document.getElementById('confessModal').style.display='flex';
+  document.getElementById('confessModalBg').style.display='block';
+}
+function closeConfessModal(){
+  document.getElementById('confessModal').style.display='none';
+  document.getElementById('confessModalBg').style.display='none';
+}
+
+function submitConfession(){
+  var txt=document.getElementById('confessText').value.trim();
+  if(!txt){document.getElementById('confessText').focus();return;}
+  closeConfessModal();
+  toast('Confession submitted! Goes live after review (~15 min).');
+  document.getElementById('confessText').value='';
+}
+
+function loadMore(btn){btn.textContent='Loading...';btn.disabled=true;setTimeout(function(){btn.textContent='Load more';btn.disabled=false;toast('More posts loaded!');},1000);}
+
+function updateCompose(){
+  var val=document.getElementById('composeBox').value;
+  if(val.toLowerCase().includes('confess')||val.toLowerCase().includes('anonymous')){
+    setPostMode('confess');
+  }
+}
+
+function toast(msg){var t=document.getElementById('toastEl');t.textContent=msg;t.style.opacity='1';setTimeout(function(){t.style.opacity='0';},2400);}
+</script>
+</body>
+</html>

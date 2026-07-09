@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --void: #07070f;
+    --s1: #0c0b18;
+    --s2: #111026;
+    --card: #131226;
+    --card2: #181730;
+    --card3: #1e1d38;
+    --border: rgba(255,255,255,0.06);
+    --bmd: rgba(255,255,255,0.10);
+    --bhi: rgba(255,255,255,0.17);
+    --t1: #f0eeff;
+    --t2: #9896b8;
+    --t3: #4a4870;
+    --spark: #e030c0;
+    --spd: rgba(224,48,192,0.10);
+    --spg: rgba(224,48,192,0.22);
+    --vio: #8b5cf6;
+    --vid: rgba(139,92,246,0.10);
+    --vig: rgba(139,92,246,0.20);
+    --rose: #ff6b9d;
+    --rod: rgba(255,107,157,0.10);
+    --cyan: #38bdf8;
+    --f1: 'Plus Jakarta Sans', sans-serif;
+    --f2: 'DM Sans', sans-serif;
+    --f3: 'DM Mono', monospace;
+  }
+  body { background: var(--void); color: var(--t1); font-family: var(--f2); padding: 32px 28px; min-height: 100vh; position: relative; overflow-x: hidden; }
+
+  .orb { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; }
+  .orb1 { width: 400px; height: 400px; top: -100px; right: -80px; background: radial-gradient(circle, rgba(224,48,192,0.07) 0%, transparent 70%); }
+  .orb2 { width: 350px; height: 350px; bottom: 20%; left: -100px; background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%); }
+
+  h2.section-eyebrow {
+    font-family: var(--f3); font-size: 9px; color: var(--spark); letter-spacing: 0.16em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+  h2.section-eyebrow::before { content:''; width:16px; height:1px; background: var(--spark); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px;
+    position: relative; overflow: hidden; transition: border-color .2s, transform .18s;
+  }
+  .card::after {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
+  }
+  .card:hover { border-color: var(--bmd); transform: translateY(-1px); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+
+  .section { margin-bottom: 36px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--f3); font-size: 9px; padding: 3px 9px; border-radius: 100px;
+    letter-spacing: 0.08em;
+  }
+  .pill-spark { background: rgba(224,48,192,0.10); border: 1px solid rgba(224,48,192,0.22); color: var(--spark); }
+  .pill-vio { background: rgba(139,92,246,0.10); border: 1px solid rgba(139,92,246,0.22); color: var(--vio); }
+  .pill-rose { background: rgba(255,107,157,0.10); border: 1px solid rgba(255,107,157,0.22); color: var(--rose); }
+  .pill-cyan { background: rgba(56,189,248,0.10); border: 1px solid rgba(56,189,248,0.22); color: var(--cyan); }
+
+  .color-swatch { width: 100%; height: 52px; border-radius: 10px; margin-bottom: 8px; }
+  .swatch-label { font-family: var(--f3); font-size: 9px; color: var(--t2); }
+  .swatch-hex { font-family: var(--f3); font-size: 10px; color: var(--t1); margin-bottom: 2px; }
+
+  .big-num { font-family: var(--f1); font-weight: 800; font-size: 28px; color: var(--t1); }
+  .stat-label { font-family: var(--f3); font-size: 8px; letter-spacing: 0.08em; color: var(--t3); text-transform: uppercase; margin-top: 2px; }
+  .stat-sub { font-family: var(--f2); font-size: 11px; font-weight: 300; color: var(--t3); margin-top: 4px; }
+
+  .stat-card { border-radius: 14px; padding: 16px; position: relative; overflow: hidden; }
+  .stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent); }
+  .stat-card .bar { position:absolute; bottom:0; left:0; right:0; height:2px; border-radius: 0; }
+
+  .profile-cover { width: 100%; height: 80px; border-radius: 12px 12px 0 0; overflow: hidden; position: relative; }
+  .profile-body { padding: 12px 14px 14px; }
+
+  .match-pct {
+    font-family: var(--f1); font-weight: 800; font-size: 42px;
+    background: linear-gradient(135deg, var(--spark), var(--vio));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .cta-primary {
+    background: var(--spark); color: var(--void); font-family: var(--f1); font-weight: 700;
+    font-size: 13px; padding: 10px 22px; border-radius: 100px; border: none; cursor: pointer;
+    letter-spacing: -0.01em;
+  }
+  .cta-ghost {
+    background: transparent; color: var(--t1); font-family: var(--f1); font-weight: 600;
+    font-size: 13px; padding: 10px 22px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.14); cursor: pointer;
+  }
+
+  .type-sample { margin-bottom: 8px; }
+  .font-tag { font-family: var(--f3); font-size: 8px; color: var(--t3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+
+  .hero-h1 { font-family: var(--f1); font-weight: 800; font-size: 40px; letter-spacing: -0.04em; line-height: 1; color: var(--t1); }
+  .hero-h1 .hl { background: linear-gradient(135deg, var(--spark), var(--vio)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .activity-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .avatar-sm { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; position: relative; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; position: absolute; bottom: 0; right: 0; border: 1.5px solid var(--card); }
+
+  .mode-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .mode-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div style="margin-bottom:40px;">
+  <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px;">FLINT · Design System · V1</div>
+  <div class="hero-h1">Find your<br><span class="hl">campus crush.</span></div>
+  <p style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);margin-top:12px;line-height:1.7;">College-first dating. Real people, real campus, real connection.</p>
+</div>
+
+<!-- COLOR PALETTE -->
+<div class="section">
+  <h2 class="section-eyebrow">01 · Color System</h2>
+  <div class="grid4" style="margin-bottom:12px;">
+    <div>
+      <div class="color-swatch" style="background:#e030c0;"></div>
+      <div class="swatch-hex">#e030c0</div>
+      <div class="swatch-label">Spark Pink · Primary</div>
+    </div>
+    <div>
+      <div class="color-swatch" style="background:#8b5cf6;"></div>
+      <div class="swatch-hex">#8b5cf6</div>
+      <div class="swatch-label">Violet · Secondary</div>
+    </div>
+    <div>
+      <div class="color-swatch" style="background:#ff6b9d;"></div>
+      <div class="swatch-hex">#ff6b9d</div>
+      <div class="swatch-label">Rose · Social</div>
+    </div>
+    <div>
+      <div class="color-swatch" style="background:#38bdf8;"></div>
+      <div class="swatch-hex">#38bdf8</div>
+      <div class="swatch-label">Sky · Data</div>
+    </div>
+  </div>
+  <div class="grid4">
+    <div>
+      <div class="color-swatch" style="background:#07070f;border:1px solid rgba(255,255,255,0.08);"></div>
+      <div class="swatch-hex">#07070f</div>
+      <div class="swatch-label">Void · Base BG</div>
+    </div>
+    <div>
+      <div class="color-swatch" style="background:#131226;border:1px solid rgba(255,255,255,0.08);"></div>
+      <div class="swatch-hex">#131226</div>
+      <div class="swatch-label">Card · Surface</div>
+    </div>
+    <div>
+      <div class="color-swatch" style="background:#f0eeff;"></div>
+      <div class="swatch-hex">#f0eeff</div>
+      <div class="swatch-label">T1 · Primary Text</div>
+    </div>
+    <div>
+      <div class="color-swatch" style="background:#9896b8;"></div>
+      <div class="swatch-hex">#9896b8</div>
+      <div class="swatch-label">T2 · Secondary</div>
+    </div>
+  </div>
+</div>
+
+<!-- PILLS -->
+<div class="section">
+  <h2 class="section-eyebrow">02 · Pills & Badges</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <span class="pill pill-spark">● VERIFIED STUDENT</span>
+    <span class="pill pill-vio">◆ COMP SCI · 3RD YEAR</span>
+    <span class="pill pill-rose">♡ MATCH</span>
+    <span class="pill pill-cyan">↗ MUTUAL FRIEND</span>
+    <span class="pill pill-spark">🔥 ACTIVE NOW</span>
+    <span class="pill pill-vio">🎭 DRAMA CLUB</span>
+    <span class="pill pill-rose">☕ NST CAFÉ</span>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="section">
+  <h2 class="section-eyebrow">03 · Typography</h2>
+  <div class="card" style="padding:20px 22px;">
+    <div class="type-sample">
+      <div class="font-tag">Plus Jakarta Sans 800 — Hero / Numbers / CTAs</div>
+      <div style="font-family:var(--f1);font-weight:800;font-size:32px;letter-spacing:-0.04em;color:var(--t1);">94% match</div>
+    </div>
+    <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+    <div class="type-sample">
+      <div class="font-tag">Plus Jakarta Sans 600 — Section Heads / Card Titles</div>
+      <div style="font-family:var(--f1);font-weight:600;font-size:17px;color:var(--t1);">Aarav from your CSE batch liked your profile</div>
+    </div>
+    <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+    <div class="type-sample">
+      <div class="font-tag">DM Sans 300–400 — Body / Descriptions / Bios</div>
+      <div style="font-family:var(--f2);font-size:13px;font-weight:300;color:var(--t2);line-height:1.8;">Third-year. Loves late-night chai and hating on Mondays. Probably thinking about quitting engineering to become a photographer.</div>
+    </div>
+    <div style="height:1px;background:var(--border);margin:14px 0;"></div>
+    <div class="type-sample">
+      <div class="font-tag">DM Mono 400 — Metadata / Timestamps / Handles / Labels</div>
+      <div style="font-family:var(--f3);font-size:10px;color:var(--t3);letter-spacing:0.04em;">@aarav.sharma · CSE · 2nd yr · VIT Vellore · matched 2h ago</div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="section">
+  <h2 class="section-eyebrow">04 · Stat Cards</h2>
+  <div class="grid4">
+    <div class="stat-card" style="background:var(--card);">
+      <div class="big-num" style="color:var(--spark);">847</div>
+      <div class="stat-label">PROFILES SEEN</div>
+      <div class="stat-sub">this week</div>
+      <div class="bar" style="background:var(--spark);"></div>
+    </div>
+    <div class="stat-card" style="background:var(--card);">
+      <div class="big-num" style="color:var(--vio);">23</div>
+      <div class="stat-label">MATCHES</div>
+      <div class="stat-sub">total on campus</div>
+      <div class="bar" style="background:var(--vio);"></div>
+    </div>
+    <div class="stat-card" style="background:var(--card);">
+      <div class="big-num" style="color:var(--rose);">94%</div>
+      <div class="stat-label">BEST MATCH</div>
+      <div class="stat-sub">Priya · CSE · 2nd yr</div>
+      <div class="bar" style="background:var(--rose);"></div>
+    </div>
+    <div class="stat-card" style="background:var(--card);">
+      <div class="big-num" style="color:var(--cyan);">12</div>
+      <div class="stat-label">MUTUAL EVENTS</div>
+      <div class="stat-sub">this semester</div>
+      <div class="bar" style="background:var(--cyan);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE CARD + MATCH SCORE -->
+<div class="section">
+  <h2 class="section-eyebrow">05 · Profile & Match Card</h2>
+  <div class="grid2">
+    <!-- Profile Card -->
+    <div class="card" style="padding:0;overflow:hidden;border-radius:18px;">
+      <canvas id="profileCover" style="width:100%;height:90px;display:block;"></canvas>
+      <div class="profile-body">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:-28px;margin-bottom:10px;">
+          <div style="position:relative;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--spark),var(--vio));border:3px solid var(--card);display:flex;align-items:center;justify-content:center;font-family:var(--f1);font-weight:700;font-size:16px;">AS</div>
+            <div style="position:absolute;bottom:2px;right:2px;width:14px;height:14px;background:var(--spark);border-radius:50%;border:2px solid var(--card);display:flex;align-items:center;justify-content:center;">
+              <div style="width:5px;height:5px;background:white;border-radius:50%;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="cta-primary" style="font-size:11px;padding:6px 14px;">Like</button>
+            <button class="cta-ghost" style="font-size:11px;padding:6px 14px;">Message</button>
+          </div>
+        </div>
+        <div style="font-family:var(--f1);font-weight:600;font-size:14px;color:var(--t1);">Aarav Sharma</div>
+        <div style="font-family:var(--f3);font-size:9px;color:var(--t3);letter-spacing:0.06em;margin-top:2px;">@aarav.sharma · CSE · VIT</div>
+        <p style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);margin-top:8px;line-height:1.7;">Photography. Bad at texting, great at chai. Probably overthinking in the library rn.</p>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+          <span class="pill pill-spark">VERIFIED</span>
+          <span class="pill pill-vio">CSE · 3RD YR</span>
+          <span class="pill pill-rose">4 MUTUALS</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:14px;background:var(--s2);border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+          <div style="padding:8px 0;text-align:center;border-right:1px solid var(--border);">
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);">34</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">LIKES</div>
+          </div>
+          <div style="padding:8px 0;text-align:center;border-right:1px solid var(--border);">
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);">7</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">MATCHES</div>
+          </div>
+          <div style="padding:8px 0;text-align:center;">
+            <div style="font-family:var(--f1);font-weight:700;font-size:14px;color:var(--t1);">12</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">EVENTS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Match Score + Modes -->
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card">
+        <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;">Compatibility Score</div>
+        <div class="match-pct">94%</div>
+        <div style="font-family:var(--f2);font-weight:600;font-size:13px;color:var(--t1);margin-top:2px;">Campus Soulmate</div>
+        <div style="font-family:var(--f3);font-size:8px;color:var(--t3);margin-top:2px;">Same batch · 3 shared events · 4 mutual friends</div>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+          <span class="pill pill-spark">PHOTOGRAPHY</span>
+          <span class="pill pill-vio">CHESS CLUB</span>
+          <span class="pill pill-rose">SAME LAB</span>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--f3);font-size:8px;color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Game Modes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="mode-card">
+            <div class="mode-icon" style="background:rgba(224,48,192,0.12);">🎲</div>
+            <div style="font-family:var(--f1);font-weight:600;font-size:11px;color:var(--t1);">Dare Roulette</div>
+            <div style="font-family:var(--f2);font-size:9px;font-weight:300;color:var(--t3);margin-top:3px;">Break the ice</div>
+          </div>
+          <div class="mode-card">
+            <div class="mode-icon" style="background:rgba(139,92,246,0.12);">⚡</div>
+            <div style="font-family:var(--f1);font-weight:600;font-size:11px;color:var(--t1);">Would You Rather</div>
+            <div style="font-family:var(--f2);font-size:9px;font-weight:300;color:var(--t3);margin-top:3px;">Score compat.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="section">
+  <h2 class="section-eyebrow">06 · Buttons & CTAs</h2>
+  <div class="card">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="cta-primary">Find your match →</button>
+      <button class="cta-ghost">Explore campus</button>
+      <button style="background:linear-gradient(135deg,var(--spark),var(--vio));color:white;font-family:var(--f1);font-weight:700;font-size:13px;padding:10px 22px;border-radius:100px;border:none;cursor:pointer;">Join FLINT ✦</button>
+      <button style="background:var(--spd);color:var(--spark);font-family:var(--f1);font-weight:600;font-size:12px;padding:8px 18px;border-radius:100px;border:1px solid rgba(224,48,192,0.22);cursor:pointer;">❤ Like Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- SWIPE CARD CONCEPT -->
+<div class="section">
+  <h2 class="section-eyebrow">07 · Swipe Card (Preview)</h2>
+  <div style="max-width:300px;margin:0 auto;">
+    <div class="card" style="padding:0;border-radius:24px;overflow:hidden;">
+      <canvas id="swipeCover" style="width:100%;height:200px;display:block;"></canvas>
+      <div style="padding:16px 18px 18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div>
+            <div style="font-family:var(--f1);font-weight:700;font-size:18px;color:var(--t1);">Priya, 20</div>
+            <div style="font-family:var(--f3);font-size:9px;color:var(--t3);margin-top:1px;">ECE · 2nd year · VIT</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:var(--f1);font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--spark),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">94%</div>
+            <div style="font-family:var(--f3);font-size:8px;color:var(--t3);">MATCH</div>
+          </div>
+        </div>
+        <p style="font-family:var(--f2);font-size:11px;font-weight:300;color:var(--t2);line-height:1.7;margin-bottom:10px;">Into indie films and rainy-day playlists. Won't shut up about Murakami.</p>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;">
+          <span class="pill pill-spark">SAME BATCH</span>
+          <span class="pill pill-vio">3 MUTUALS</span>
+          <span class="pill pill-rose">DRAMA CLUB</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button style="flex:1;background:var(--card2);border:1px solid var(--border);color:var(--t2);font-family:var(--f2);font-size:13px;padding:11px;border-radius:12px;cursor:pointer;">✕ Pass</button>
+          <button style="flex:2;background:linear-gradient(135deg,var(--spark),var(--vio));color:white;font-family:var(--f1);font-weight:700;font-size:13px;padding:11px;border-radius:12px;border:none;cursor:pointer;">❤ Like Priya</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function drawProfileCover(canvasId, colors) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = canvas.offsetHeight * 2;
+  ctx.scale(2, 2);
+  const w = canvas.offsetWidth, h = canvas.offsetHeight;
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, colors[0]);
+  g.addColorStop(0.5, colors[1]);
+  g.addColorStop(1, colors[2]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < w; i += 5) {
+    const bh = Math.random() * 60 + 10;
+    const by = (h - bh) / 2;
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fillRect(i, by, 3, bh);
+  }
+}
+drawProfileCover('profileCover', ['rgba(224,48,192,0.5)', 'rgba(139,92,246,0.4)', 'rgba(56,189,248,0.3)']);
+drawProfileCover('swipeCover', ['rgba(224,48,192,0.4)', 'rgba(139,92,246,0.5)', 'rgba(255,107,157,0.35)']);
+</script>
+</body>
+</html>
